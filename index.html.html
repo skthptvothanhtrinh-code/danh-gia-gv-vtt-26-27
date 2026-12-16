@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đánh giá & Xếp loại GV 2026–2027 | Trường THPT Võ Thành Trinh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* Tùy chỉnh thanh cuộn */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    /* Ẩn mũi tên tăng giảm mặc định của input number để gọn bảng */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+
+    /* Cấu hình In Ấn Hành Chính */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 12mm 14mm 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-container {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+        page-break-inside: auto;
+      }
+      tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+      }
+      th, td {
+        border: 1px solid #334155 !important;
+        padding: 4px 6px !important;
+        color: #000 !important;
+      }
+      input, textarea, select {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        color: #000 !important;
+        font-weight: 600;
+        resize: none;
+      }
+      .bg-locked {
+        background-color: #f1f5f9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HỆ THỐNG THÔNG BÁO TOAST / MESSAGE BOX (KHÔNG DÙNG ALERT) -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md"></div>
+
+
+
+  <!-- MODAL CỘNG TÁC & ĐỒNG BỘ NHIỀU NGƯỜI (MULTI-USER SYNC) -->
+  <div id="collab-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 border border-slate-200">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+            <span>🌐</span> Chế độ nhiều người cùng chỉnh sửa & Đồng bộ
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">Kết nối phòng dữ liệu chung để GV, TTCM và Hiệu trưởng cùng cập nhật mà không ghi đè mất điểm của nhau.</p>
+        </div>
+        <button onclick="closeCollabModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-1">&times;</button>
+      </div>
+
+      <div class="mt-4 space-y-3 text-xs sm:text-sm">
+        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3 text-xs text-indigo-950 space-y-1">
+          <div class="font-bold">Cách hoạt động hợp nhất thông minh theo vai trò:</div>
+          <div>• Vai trò <strong>1. Giáo viên</strong>: chỉ đồng bộ cột <em>GV tự chấm</em>, <em>Minh chứng</em> & <em>Giải trình</em>.</div>
+          <div>• Vai trò <strong>2. TTCM</strong>: chỉ đồng bộ cột <em>TTCM đánh giá</em> & <em>Nhận xét Tổ</em>.</div>
+          <div>• Vai trò <strong>3. Hiệu trưởng</strong>: đồng bộ cột <em>Hiệu trưởng duyệt</em>, <em>Loại trừ Đ.12.4</em>, <em>Xếp loại</em> & <em>Khen thưởng</em>.</div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Mã phòng / Tên phiên làm việc chung:</label>
+          <input type="text" id="collab-room-code" placeholder="VD: VTT_2026_2027_TOAN"
+            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold focus:border-indigo-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">
+            Endpoint Cloud / Firebase Realtime Database URL (tùy chọn):
+          </label>
+          <input type="url" id="collab-endpoint-url" placeholder="VD: https://your-project-default-rtdb.firebaseio.com/vtt_eval"
+            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono focus:border-indigo-500 focus:outline-none">
+          <p class="text-[11px] text-slate-500 mt-1">
+            Nếu để trống Endpoint Cloud, web vẫn tự động đồng bộ tức thì giữa các tab/cửa sổ trình duyệt qua <strong>BroadcastChannel</strong> và lưu cục bộ trên máy. Khi có Endpoint REST/Firebase, nhấn <strong>Kéo & Hợp nhất từ Cloud</strong> hoặc <strong>Đẩy lên Cloud</strong>.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+          <span class="text-slate-600">Trạng thái kênh:</span>
+          <span id="collab-status-label" class="font-bold text-emerald-700">● Sẵn sàng (Local + BroadcastChannel)</span>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap justify-between items-center gap-2">
+        <div class="flex gap-2">
+          <button onclick="pullFromCloud()" class="px-3 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white transition">
+            ↓ Kéo về & Hợp nhất
+          </button>
+          <button onclick="pushToCloud()" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+            ↑ Đẩy cập nhật lên
+          </button>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="closeCollabModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Đóng</button>
+          <button onclick="saveCollabSettings()" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-700 hover:bg-indigo-800 text-white transition">Lưu cấu hình</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL NHẬP MÃ PIN CHO TỪNG VAI TRÒ -->
+  <div id="role-pin-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200">
+      <div class="flex items-start gap-3">
+        <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center shrink-0 text-xl font-bold">🔐</div>
+        <div>
+          <h3 id="role-pin-title" class="text-base font-extrabold text-slate-900">Xác thực mã PIN</h3>
+          <p id="role-pin-desc" class="text-xs text-slate-600 mt-0.5 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Nhập mã PIN của vai trò:</label>
+        <input type="password" id="role-pin-input" maxlength="12" placeholder="••••"
+          onkeydown="if(event.key==='Enter') verifyRolePin()"
+          class="w-full text-center tracking-[0.35em] text-xl font-extrabold border-2 border-indigo-300 focus:border-indigo-600 rounded-xl py-2.5 px-4 focus:outline-none">
+        <div id="role-pin-error" class="hidden text-xs font-semibold text-rose-600 mt-1.5">⚠️ Mã PIN không đúng, vui lòng nhập lại!</div>
+      </div>
+
+
+
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeRolePinModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Hủy</button>
+        <button onclick="verifyRolePin()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-700 hover:bg-indigo-800 transition">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL THIẾT LẬP MÃ PIN RIÊNG CHO 3 VAI TRÒ -->
+  <div id="pin-config-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200">
+      <h3 class="text-base font-extrabold text-slate-900">🔑 Thiết lập mã PIN riêng cho 3 vai trò</h3>
+      <p class="text-xs text-slate-500 mt-1">Cấu hình mã PIN độc lập cho 1. Giáo viên, 2. TTCM và 3. Hiệu trưởng.</p>
+
+      <div class="mt-4 space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">1. Mã PIN vai trò Giáo viên:</label>
+          <input type="text" id="cfg-pin-GV" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-mono font-bold focus:border-indigo-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">2. Mã PIN vai trò TTCM:</label>
+          <input type="text" id="cfg-pin-TTCM" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-mono font-bold focus:border-indigo-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">3. Mã PIN vai trò Hiệu trưởng:</label>
+          <input type="text" id="cfg-pin-HT" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-mono font-bold focus:border-indigo-500 focus:outline-none">
+        </div>
+      </div>
+
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closePinConfigModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Đóng</button>
+        <button onclick="savePinConfig()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-700 hover:bg-indigo-800 transition">Lưu mã PIN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL XÁC NHẬN TÙY CHỈNH -->
+  <div id="confirm-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200">
+      <div class="flex items-start gap-3">
+        <div id="confirm-icon" class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 font-bold text-lg">!</div>
+        <div>
+          <h3 id="confirm-title" class="text-base font-bold text-slate-900">Xác nhận thao tác</h3>
+          <p id="confirm-message" class="text-sm text-slate-600 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-2">
+        <button id="confirm-cancel-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Hủy bỏ</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-700 hover:bg-indigo-800 transition">Đồng ý thực hiện</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- THANH ĐIỀU HƯỚNG & PHÂN CẤP QUẢN LÝ (TOP BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 text-white shadow-lg border-b border-indigo-800/60">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3">
+      <!-- Dòng 1: Quốc hiệu/Tên trường & Chọn Vai trò 3 Cấp -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Sở GD&ĐT An Giang</span>
+              <span class="text-indigo-500">•</span>
+              <span class="text-xs bg-indigo-800/80 text-indigo-100 px-2 py-0.5 rounded-md border border-indigo-600/40">NĐ 233/2026/NĐ-CP & KH 601/KH-UBND</span>
+            </div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+              TRƯỜNG THPT VÕ THÀNH TRINH — ĐÁNH GIÁ VIÊN CHỨC 2026–2027
+            </h1>
+          </div>
+        </div>
+
+        <!-- Bộ chuyển đổi Vai trò 3 cấp + Mã PIN từng vai trò -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-1 bg-slate-950/60 p-1.5 rounded-xl border border-indigo-700/50">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-300 px-2 hidden sm:inline">Vai trò:</span>
+            <button onclick="setRole('GV')" id="role-btn-GV" class="role-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+              <span>1. Giáo viên</span>
+            </button>
+            <button onclick="setRole('TTCM')" id="role-btn-TTCM" class="role-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+              <span>2. Tổ trưởng CM</span>
+            </button>
+            <button onclick="setRole('HT')" id="role-btn-HT" class="role-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+              <span>3. Hiệu trưởng</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-1 bg-slate-950/60 p-1.5 rounded-xl border border-indigo-700/50">
+            <button onclick="togglePinGate()" id="pin-gate-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1" title="Bật/tắt yêu cầu mã PIN khi chuyển vai trò">
+            </button>
+            <button onclick="openPinConfigModal()" class="px-2 py-1.5 rounded-lg text-xs font-semibold text-indigo-200 hover:text-white hover:bg-indigo-900/60 transition" title="Thiết lập mã PIN riêng cho 1. Giáo viên, 2. TTCM, 3. Hiệu trưởng">
+              🔑 PIN 3 cấp
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dòng 2: Bộ lọc Tổ chuyên môn, Giáo viên & Công cụ nhanh -->
+      <div class="mt-3 pt-2.5 border-t border-indigo-800/50 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Chọn Tổ CM -->
+          <div class="flex items-center gap-1.5 bg-slate-900/90 border border-indigo-700/60 rounded-xl px-2.5 py-1.5">
+            <label for="select-dept" class="text-xs font-medium text-indigo-300 whitespace-nowrap">Tổ CM:</label>
+            <select id="select-dept" onchange="handleDeptChange(this.value)" class="bg-transparent text-white text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer">
+            </select>
+          </div>
+
+          <!-- Chọn Giáo viên -->
+          <div id="teacher-selector-wrap" class="flex items-center gap-1.5 bg-slate-900/90 border border-indigo-700/60 rounded-xl px-2.5 py-1.5">
+            <label for="select-teacher" class="text-xs font-medium text-indigo-300 whitespace-nowrap">Giáo viên:</label>
+            <select id="select-teacher" onchange="handleTeacherChange(this.value)" class="bg-transparent text-white text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer max-w-[240px] sm:max-w-[300px]">
+            </select>
+          </div>
+
+          <!-- Nút chuyển nhanh giữa Danh sách tổng hợp & Phiếu cá nhân (cho TTCM & HT) -->
+          <div id="subview-switch" class="hidden flex items-center bg-indigo-900/70 p-1 rounded-xl border border-indigo-600/50">
+            <button onclick="setSubView('dashboard')" id="subview-btn-dashboard" class="px-3 py-1 rounded-lg text-xs font-semibold transition">Bảng tổng hợp</button>
+            <button onclick="setSubView('sheet')" id="subview-btn-sheet" class="px-3 py-1 rounded-lg text-xs font-semibold transition">Phiếu cá nhân GV</button>
+          </div>
+        </div>
+
+        <!-- Các nút hành động tiện ích & Cộng tác nhiều người -->
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="file" id="shared-json-input" accept=".json,application/json" class="hidden" onchange="handleSharedJsonImport(event)" />
+          <button onclick="openCollabModal()" class="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5" title="Cấu hình đồng bộ nhiều người cùng chỉnh sửa">
+            <span>🌐 Nhiều người sửa</span>
+          </button>
+          <button onclick="exportSharedJSON()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-xs transition flex items-center gap-1.5" title="Xuất gói dữ liệu JSON để gửi cho người khác cùng ghép">
+            <span>⬇ Xuất JSON</span>
+          </button>
+          <button onclick="document.getElementById('shared-json-input').click()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5" title="Nhập & hợp nhất dữ liệu JSON từ người khác">
+            <span>⬆ Nhập JSON</span>
+          </button>
+          <button onclick="exportCSV()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-xs transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>Xuất CSV/Excel</span>
+          </button>
+          <button onclick="printSheet()" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold shadow-xs transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>In phiếu 3 cấp</span>
+          </button>
+          <button onclick="confirmResetData()" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-rose-700 text-slate-200 hover:text-white text-xs font-semibold transition flex items-center gap-1.5" title="Khôi phục toàn bộ dữ liệu gốc của 63 GV">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>Khôi phục mẫu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- KHU VỰC NỘI DUNG CHÍNH -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5">
+    <div id="app-root"></div>
+  </main>
+
+  <!-- CHÂN TRANG -->
+  <footer class="no-print bg-white border-t border-slate-200 py-4 px-6 text-center text-xs text-slate-500">
+    Hệ thống Quản lý & Đánh giá Chất lượng Viên chức Cuối năm học 2026–2027 • Trường THPT Võ Thành Trinh (An Giang) • Dữ liệu tự động lưu trên trình duyệt.
+  </footer>
+
+<script>
+/**
+ * ============================================================================
+ * 1. ĐỊNH NGHĨA CẤU TRÚC TIÊU CHÍ ĐÁNH GIÁ (THANG 100 ĐIỂM)
+ * Căn cứ Nghị định 233/2026/NĐ-CP & Kế hoạch 601/KH-UBND của UBND tỉnh An Giang
+ * ============================================================================
+ */
+const CRITERIA_STRUCTURE = [
+  {
+    partId: 'P1',
+    partTitle: 'PHẦN I. KHUNG TIÊU CHÍ CHUNG (Theo Phụ lục I – Nghị định 233/2026/NĐ-CP)',
+    partMax: 30,
+    groups: [
+      {
+        groupId: 'M1',
+        groupTitle: '1. Phẩm chất chính trị, đạo đức và ý thức kỷ luật, kỷ cương (10 điểm)',
+        groupMax: 10,
+        items: [
+          {
+            id: '1.1',
+            code: '1.1',
+            max: 2,
+            branch: 'ALL',
+            groupNum: 1,
+            title: 'Chấp hành đường lối, chủ trương, pháp luật, nội quy của ngành và trường (Quy tắc ứng xử trường học).',
+            deduction: 'Trừ 0,5 điểm/lần vi phạm',
+            defaultEvidence: 'Hồ sơ theo dõi thi đua của HĐ thi đua'
+          },
+          {
+            id: '1.2',
+            code: '1.2',
+            max: 2,
+            branch: 'ALL',
+            groupNum: 1,
+            title: 'Lập trường chính trị vững vàng, đạo đức lối sống lành mạnh; không tham nhũng, tiêu cực, lãng phí; không lợi dụng vị trí công tác để vụ lợi (Quy tắc ứng xử trường học).',
+            deduction: 'Trừ 0,5 điểm/lần vi phạm',
+            defaultEvidence: 'Hồ sơ theo dõi thi đua của HĐ thi đua'
+          },
+          {
+            id: '1.3',
+            code: '1.3',
+            max: 2,
+            branch: 'ALL',
+            groupNum: 1,
+            title: 'Thực hiện đúng chuẩn mực đạo đức nghề nghiệp, trung thực, khách quan (Quy tắc ứng xử trường học).',
+            deduction: 'Trừ 0,5 điểm/lần vi phạm',
+            defaultEvidence: 'Hồ sơ theo dõi thi đua của HĐ thi đua'
+          },
+          {
+            id: '1.4',
+            code: '1.4',
+            max: 2,
+            branch: 'ALL',
+            groupNum: 1,
+            title: 'Tinh thần đoàn kết, tự phê bình và phê bình, phối hợp tốt trong công tác, tích cực tham gia các hoạt động tập thể, xây dựng môi trường làm việc chuyên nghiệp.',
+            deduction: 'Trừ 0,5 điểm/lần vi phạm',
+            defaultEvidence: 'Hồ sơ sinh hoạt Tổ CM & Công đoàn'
+          },
+          {
+            id: '1.5',
+            code: '1.5',
+            max: 2,
+            branch: 'ALL',
+            groupNum: 1,
+            title: 'Chấp hành sự phân công, thực hiện đầy đủ chức trách; báo cáo đầy đủ, trung thực; thực hiện kê khai tài sản, thu nhập trung thực đối với người thuộc diện phải kê khai.',
+            deduction: 'Trừ 0,5 điểm/lần vi phạm',
+            defaultEvidence: 'Bản kê khai & Biên bản phân công chuyên môn'
+          }
+        ]
+      },
+      {
+        groupId: 'M2',
+        groupTitle: '2. Năng lực chuyên môn, nghiệp vụ; tinh thần trách nhiệm; thái độ phục vụ (15 điểm)',
+        groupMax: 15,
+        items: [
+          {
+            id: '2.1',
+            code: '2.1',
+            max: 5,
+            branch: 'ALL',
+            groupNum: 1,
+            title: 'Năng lực chuyên môn, nghiệp vụ theo yêu cầu vị trí việc làm (kiến thức sâu rộng, thường xuyên cập nhật kiến thức mới, xử lý công việc độc lập, làm việc nhóm hiệu quả; sử dụng thành thạo CNTT và công cụ hỗ trợ phục vụ chuyên môn).',
+            deduction: 'Đánh giá theo mức độ đáp ứng thực tế',
+            defaultEvidence: 'Hồ sơ chuyên môn, sản phẩm CNTT/OneNote'
+          },
+          {
+            id: '2.2',
+            code: '2.2',
+            max: 4,
+            branch: 'ALL',
+            groupNum: 1,
+            title: 'Khả năng đáp ứng yêu cầu nhiệm vụ được giao thường xuyên và đột xuất (vận dụng thành thạo kiến thức chuyên môn, phản ứng nhanh, chính xác với yêu cầu mới; với TTCM/TPCM: điều phối, triển khai kịp thời kế hoạch và chỉ đạo chuyên môn của tổ).',
+            deduction: 'Thực hiện không đúng theo kế hoạch: trừ 0,5 điểm/lần',
+            defaultEvidence: 'Sổ nghị quyết Tổ CM & Kế hoạch thực hiện'
+          },
+          {
+            id: '2.3',
+            code: '2.3',
+            max: 3,
+            branch: 'ALL',
+            groupNum: 1,
+            title: 'Tinh thần trách nhiệm trong thực hiện nhiệm vụ (chủ động nghiên cứu, tham mưu nội dung chuyên môn, cầu thị, kịp thời điều chỉnh cách làm phù hợp yêu cầu mới; với TTCM/TPCM: chủ động tham mưu kế hoạch tổ, đôn đốc chuyên môn và giữ gìn sự đoàn kết trong tổ).',
+            deduction: 'Thực hiện không đúng/không tích cực theo kế hoạch: trừ 0,5 điểm/lần',
+            defaultEvidence: 'Biên bản họp Tổ & Đánh giá của BGH'
+          },
+          {
+            id: '2.4',
+            code: '2.4',
+            max: 3,
+            branch: 'ALL',
+            groupNum: 1,
+            title: 'Thái độ phục vụ học sinh, phụ huynh và phối hợp đồng nghiệp (chuẩn mực, chuyên nghiệp, công bằng, minh bạch). Không có phản ánh, kiến nghị được đơn vị/người có thẩm quyền xác minh là có cơ sở về thái độ, phương pháp phối hợp.',
+            deduction: 'Trừ 0,5 điểm/lần có phản ánh xác minh đúng',
+            defaultEvidence: 'Hồ sơ theo dõi phản ánh, khảo sát CMHS/HS'
+          }
+        ]
+      },
+      {
+        groupId: 'M3',
+        groupTitle: '3. Năng lực đổi mới, sáng tạo; dám nghĩ, dám làm, chịu trách nhiệm (5 điểm)',
+        groupMax: 5,
+        items: [
+          {
+            id: '3.1',
+            code: '3.1',
+            max: 2,
+            branch: 'ALL',
+            groupNum: 1,
+            title: 'Có sản phẩm, giải pháp đột phá, sáng tạo đem lại giá trị, hiệu quả thiết thực cho tổ/trường.',
+            deduction: 'Chấm theo sản phẩm, giải pháp thực tế',
+            defaultEvidence: 'Mô hình/Giải pháp áp dụng tại Tổ/Trường'
+          },
+          {
+            id: '3.2',
+            code: '3.2',
+            max: 1.5,
+            branch: 'ALL',
+            groupNum: 1,
+            title: 'Tinh thần chịu trách nhiệm trước kết quả công việc, chủ động nhận lỗi và khắc phục khi có sai sót.',
+            deduction: 'Trừ điểm nếu né tránh trách nhiệm',
+            defaultEvidence: 'Đánh giá quá trình công tác năm học'
+          },
+          {
+            id: '3.3',
+            code: '3.3',
+            max: 1.5,
+            branch: 'ALL',
+            groupNum: 1,
+            title: 'Chủ động đưa ra quyết định trong phạm vi thẩm quyền, không né tránh, có tinh thần tiên phong thực hiện nhiệm vụ mới.',
+            deduction: 'Chấm theo mức độ chủ động, tiên phong',
+            defaultEvidence: 'Minh chứng nhận & hoàn thành nhiệm vụ mới'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    partId: 'P2',
+    partTitle: 'PHẦN II. KẾT QUẢ THỰC HIỆN NHIỆM VỤ CHUYÊN MÔN & CHỦ NHIỆM (70 điểm)',
+    partMax: 70,
+    groups: [
+      {
+        groupId: 'NA',
+        groupTitle: 'Nhóm A. Nhóm tiêu chí về số lượng công việc, môi trường giáo dục & công tác chủ nhiệm (25 điểm)',
+        groupMax: 25,
+        items: [
+          {
+            id: '4.1',
+            code: '4.1',
+            max: 8,
+            branch: 'ALL',
+            groupNum: 1,
+            title: 'Thực hiện đủ định mức tiết dạy theo quy định hoặc theo phân công chuyên môn được giao và dạy đúng phân phối chương trình.',
+            deduction: 'Bỏ tiết, cắt xén chương trình: trừ 1,0 điểm/lần',
+            defaultEvidence: 'Sổ đầu bài điện tử & Bảng tổng hợp tiết dạy'
+          },
+          {
+            id: '4.2',
+            code: '4.2',
+            max: 6,
+            branch: 'ALL',
+            groupNum: 1,
+            title: 'Đóng góp xây dựng văn hóa nhà trường, trường học an toàn trong giảng dạy bộ môn (6 điểm): + (3,0 đ) Đảm bảo nề nếp, kỷ luật HS trong tất cả các tiết dạy bộ môn; 100% tiết dạy an toàn (trừ 0,5đ/lần vi phạm). + (1,5 đ) Đóng góp tích cực vào đoàn kết Tổ CM; tham gia đầy đủ phong trào chung của trường/Đoàn trường (trừ 0,5đ/lần). + (1,5 đ) Tư vấn, hỗ trợ HS hiệu quả trong các tiết dạy bộ môn, đặc biệt là HS chưa đạt, chưa ngoan cải thiện điểm số.',
+            deduction: 'Trừ 0,5đ/lần vi phạm nề nếp hoặc vắng phong trào',
+            defaultEvidence: 'Sổ đầu bài, Sổ theo dõi thi đua, Minh chứng phụ đạo'
+          },
+          {
+            id: '4.3',
+            code: '4.3',
+            max: 5,
+            branch: 'ALL',
+            groupNum: 1,
+            title: 'Phối hợp bộ môn với GVCN các lớp giảng dạy & hoạt động trải nghiệm/STEM (5 điểm): + (3,0 đ) Thông tin kịp thời kết quả, thái độ học tập bộ môn cho GVCN các lớp giảng dạy để phối hợp báo cáo CMHS; không có phản ánh xác minh có cơ sở về ứng xử/đánh giá thiếu chuẩn mực (trừ 0,5đ/lần). + (2,0 đ) Tích cực lồng ghép giáo dục địa phương/STEM vào bài dạy bộ môn; hỗ trợ tổ chức hoạt động ngoại khóa, chuyên đề của Tổ CM.',
+            deduction: 'Trừ 0,5đ/lần nếu thiếu phối hợp hoặc có phản ánh đúng',
+            defaultEvidence: 'Nhóm trao đổi GVCN, Kế hoạch chuyên đề/STEM'
+          },
+          {
+            id: '4.4a',
+            code: '4.4a',
+            max: 6,
+            branch: 'NON_CN',
+            groupNum: 1,
+            title: '[Dành cho GVBM KHÔNG chủ nhiệm lớp – 6 điểm] Đảm nhận nhiệm vụ chuyên môn/đoàn thể bổ trợ của nhà trường: điều hành sinh hoạt chuyên môn, kiểm tra – đôn đốc thực hiện kế hoạch của Tổ CM (đối với TTCM/TPCM); hỗ trợ phụ đạo đại trà/ôn thi tốt nghiệp, phụ trách CLB học thuật/trải nghiệm, hỗ trợ kiểm tra nội bộ/hồ sơ Tổ CM hoặc nhiệm vụ đột xuất do LĐT/Tổ CM phân công.',
+            deduction: 'Không hoàn thành/trễ hạn: trừ 0,5–1,0đ/lần',
+            defaultEvidence: 'Quyết định phân công, Kế hoạch CLB/Ôn thi TN'
+          },
+          {
+            id: '4.4b',
+            code: '4.4b',
+            max: 6,
+            branch: 'CN',
+            groupNum: 1,
+            title: '[Dành cho GVBM CÓ chủ nhiệm lớp – 6 điểm]: + (2,0 đ) Quản lý nề nếp, xây dựng tập thể lớp CN đoàn kết, kỷ luật; thực hiện quy tắc an toàn trường học, xây dựng "Lớp học hạnh phúc", không có bạo lực học đường tại lớp CN (trừ 0,5đ/lần vi phạm). + (2,0 đ) Tổ chức đầy đủ các kỳ họp CMHS định kỳ của lớp CN; duy trì kênh liên lạc thường xuyên (Zalo nhóm, sổ liên lạc điện tử) tạo sự đồng thuận từ gia đình (trừ 0,5đ/lần). + (2,0 đ) Huy động lớp tham gia đầy đủ hoạt động trải nghiệm hướng nghiệp, lao động, phong trào Đoàn/trường và hoàn thành hồ sơ sổ sách lớp CN đúng hạn.',
+            deduction: 'Vi phạm nề nếp/thiếu họp CMHS/thiếu hồ sơ CN: trừ 0,5–1,0đ/lần',
+            defaultEvidence: 'Sổ chủ nhiệm, Biên bản họp CMHS, Điểm thi đua lớp'
+          }
+        ]
+      },
+      {
+        groupId: 'NB',
+        groupTitle: 'Nhóm B. Nhóm tiêu chí về chất lượng giảng dạy, giáo dục & sản phẩm chuyên môn (30 điểm)',
+        groupMax: 30,
+        items: [
+          {
+            id: '5.1',
+            code: '5.1',
+            max: 10,
+            branch: 'ALL',
+            groupNum: 3,
+            title: 'Chất lượng giảng dạy bộ môn đại trà (10 điểm): Không đạt chỉ tiêu (0–4đ: thiếu <2% đạt 3–4đ; thiếu >=2% đạt 0–2,5đ); Đạt chỉ tiêu (7đ); Vượt chỉ tiêu (<+5% đạt 8đ; +5% đến <+10% đạt 8,5đ; >=+10% hoặc GV dạy ôn thi TN THPT lớp 12 đạt ĐTB tốt nghiệp trường giao và đạt chỉ tiêu bộ môn đạt 10đ).',
+            deduction: 'Chấm đối chiếu Bảng thống kê chất lượng cuối năm',
+            defaultEvidence: 'Thống kê điểm bộ môn trên VnEdu/SMAS & Điểm TN THPT'
+          },
+          {
+            id: '5.2a',
+            code: '5.2a',
+            max: 6,
+            branch: 'NON_CN',
+            groupNum: 2,
+            title: '[Dành cho GVBM KHÔNG chủ nhiệm lớp – 6 điểm] Hiệu quả nâng cao chất lượng đại trà & hỗ trợ HS chưa đạt bộ môn: Có kế hoạch, giải pháp cụ thể và minh chứng phụ đạo/kèm cặp giúp tỷ lệ HS đạt yêu cầu trở lên ở tất cả các lớp giảng dạy tăng tiến bộ rõ rệt qua các học kỳ, giảm tỷ lệ HS chưa đạt, không bỏ mặc HS yếu kém (đạt 4–6đ tùy mức độ cải thiện).',
+            deduction: 'Chấm theo mức độ tiến bộ tỷ lệ đạt yêu cầu qua các kỳ',
+            defaultEvidence: 'Danh sách phụ đạo & Biểu đồ tiến bộ điểm HKI–HKII'
+          },
+          {
+            id: '5.2b',
+            code: '5.2b',
+            max: 6,
+            branch: 'CN',
+            groupNum: 2,
+            title: '[Dành cho GVBM CÓ chủ nhiệm lớp – 6 điểm]: + (2,0 đ) Duy trì sĩ số lớp chủ nhiệm đạt 100%, không có học sinh bỏ học giữa chừng vì lý do chủ quan (trừ 0,5–2đ). + (2,5 đ) Kết quả rèn luyện (hạnh kiểm) Khá/Tốt và tỷ lệ lên lớp thẳng hoặc đỗ Tốt nghiệp THPT của lớp chủ nhiệm đạt/vượt chỉ tiêu đăng ký đầu năm. + (1,5 đ) Kèm cặp, phối hợp hỗ trợ HS yếu kém, hoàn cảnh khó khăn tại lớp chủ nhiệm và các lớp giảng dạy bộ môn có tiến bộ rõ rệt.',
+            deduction: 'HS bỏ học chủ quan: trừ 0,5–2đ; Không đạt chỉ tiêu rèn luyện/lên lớp: giảm điểm',
+            defaultEvidence: 'Báo cáo sĩ số, Kết quả rèn luyện & Xét lên lớp/TN'
+          },
+          {
+            id: '5.3',
+            code: '5.3',
+            max: 8,
+            branch: 'ALL',
+            groupNum: 2,
+            title: 'Chuyển đổi số, học liệu số & ứng dụng AI trong dạy học (và quản lý lớp CN nếu có) (8 điểm): + (4,0 đ) Khai thác hiệu quả hệ thống quản lí giáo dục (học bạ điện tử, sổ điểm điện tử, O365/OLM) trong giảng dạy và quản lý dữ liệu lớp (nếu là GVCN); hoặc quản trị kho học liệu/Sổ tay OneNote của tổ (nếu là TTCM/TPCM); có bài giảng điện tử chất lượng, ứng dụng AI tạo sinh thiết thực. + (4,0 đ) Có sản phẩm đóng góp vào kho học liệu số của tổ/trường, ngân hàng câu hỏi/đề ôn thi TN THPT hoặc triển khai ít nhất 01 chủ đề dạy học STEM/dự án học tập/hoạt động trải nghiệm có sản phẩm trong năm học.',
+            deduction: 'Chấm theo sản phẩm học liệu số & minh chứng O365/OneNote',
+            defaultEvidence: 'Kho học liệu số Tổ CM, OneNote, Sản phẩm dự án/STEM'
+          },
+          {
+            id: '5.4',
+            code: '5.4',
+            max: 4,
+            branch: 'ALL',
+            groupNum: 3,
+            title: 'Sáng kiến kinh nghiệm, nghiên cứu khoa học & hội thi chuyên môn/GV dạy giỏi/GVCN giỏi (4 điểm): + Sáng kiến công nhận cấp trường (1đ), cấp cơ sở/ngành (2đ), cấp tỉnh (2,5đ); bài báo khoa học đăng tạp chí chuyên ngành (2đ). + Đạt giải hội thi GVG, GVCN giỏi, bài giảng điện tử, thiết bị dạy học số: cấp trường (1đ), cấp tỉnh trở lên (2đ). (Tối đa 4 điểm; cùng 1 nội dung chỉ tính mức cao nhất).',
+            deduction: 'Cộng dồn các nội dung khác nhau, tối đa 4,0 điểm',
+            defaultEvidence: 'Quyết định công nhận SKKN / Giấy chứng nhận giải'
+          },
+          {
+            id: '5.5',
+            code: '5.5',
+            max: 2,
+            branch: 'ALL',
+            groupNum: 3,
+            title: 'Bồi dưỡng học sinh mũi nhọn & Thành tích vượt trội, nhiệm vụ đột xuất (2 điểm): + Bồi dưỡng HS đạt giải cấp tỉnh (0,5đ), vào vòng thi Quốc gia (1đ), đạt giải Quốc gia (2đ) trong các kỳ thi HSG, KHKT, khởi nghiệp,... + Hoàn thành xuất sắc nhiệm vụ đột xuất, điều hành hiệu quả tổ chuyên môn (TTCM/TPCM) hoặc CLB học thuật/ngoại khóa cấp trường, hỗ trợ địa phương được khen thưởng (1–2đ/thành tích, tối đa 2đ).',
+            deduction: 'Tối đa 2,0 điểm theo QĐ khen thưởng/công nhận',
+            defaultEvidence: 'QĐ công nhận HSG/KHKT hoặc Giấy khen hoàn thành NV'
+          }
+        ]
+      },
+      {
+        groupId: 'NC',
+        groupTitle: 'Nhóm C. Nhóm tiêu chí về tiến độ & kỷ luật hồ sơ chuyên môn (15 điểm)',
+        groupMax: 15,
+        items: [
+          {
+            id: '6.1',
+            code: '6.1',
+            max: 8,
+            branch: 'ALL',
+            groupNum: 1,
+            title: 'Tiến độ & chất lượng Kế hoạch bài dạy (KHBD) (8 điểm): Ghi nhận 8đ nếu thực hiện đầy đủ, đúng tiến độ KHBD.',
+            deduction: 'Trừ 1đ/lần vi phạm: nộp/cập nhật KHBD trễ hạn trên hệ thống số hoặc OneNote; KHBD sơ sài thiếu phân hóa; KHBD chưa tích hợp năng lực số, AI, kỹ năng sống/môi trường.',
+            defaultEvidence: 'Kiểm tra KHBD trên OneNote / Hệ thống quản lý'
+          },
+          {
+            id: '6.2',
+            code: '6.2',
+            max: 7,
+            branch: 'ALL',
+            groupNum: 1,
+            title: 'Tiến độ kiểm tra, đánh giá & vào điểm điện tử (7 điểm): Ghi nhận 7đ nếu thực hiện đủ số cột điểm, đa dạng hình thức đánh giá, chấm trả bài kịp thời.',
+            deduction: 'Nhập điểm trễ hạn (-1đ/lần); chấm bài sai sót/vào nhầm điểm hoặc đề kiểm tra sai ma trận/bản đặc tả (-2đ/lần); vi phạm quy chế coi, chấm kiểm tra (-1 đến -3đ/lần).',
+            defaultEvidence: 'Nhật ký nhập điểm VnEdu/SMAS & Hồ sơ kiểm tra'
+          }
+        ]
+      }
+    ]
+  }
+];
+
+// Danh sách phẳng tất cả mã tiêu chí để dễ tính toán
+const ALL_CRITERIA_ITEMS = CRITERIA_STRUCTURE.flatMap(p => p.groups.flatMap(g => g.items));
+
+/**
+ * ============================================================================
+ * 2. DỮ LIỆU THỰC TẾ 08 TỔ CHUYÊN MÔN & 63 GIÁO VIÊN TRƯỜNG THPT VÕ THÀNH TRINH
+ * ============================================================================
+ */
+const DEPARTMENTS = [
+  { id: 'TOAN', name: 'Tổ Toán', head: 'Trương Văn Hùng' },
+  { id: 'LY_CN', name: 'Tổ Vật lý_Công nghệ', head: 'Đoàn Vĩnh Tường' },
+  { id: 'HOA_KTPL', name: 'Tổ Hóa học_GDKT&PL', head: 'Võ Thái Tường Vi' },
+  { id: 'SINH_SU_CN', name: 'Tổ Sinh học_Lịch sử_Công nghệ', head: 'Đỗ Thị Kim Thoa' },
+  { id: 'ANH', name: 'Tổ Tiếng Anh', head: 'Phan Nguyễn Việt Thi' },
+  { id: 'VAN', name: 'Tổ Ngữ văn', head: 'Nguyễn Thị Tuyết Nhung' },
+  { id: 'TIN', name: 'Tổ Tin học', head: 'Trương Kiếm Minh' },
+  { id: 'TD_QP_DIA', name: 'Tổ GDTC_GDQP&AN_Địa lí', head: 'Trần Trung Hiếu' }
+];
+
+const RAW_TEACHERS = [
+  // 1. TỔ TOÁN (10 GV)
+  { id: 'GV01', deptId: 'TOAN', name: 'Trương Văn Hùng', roleTitle: 'Tổ trưởng CM', subject: 'Toán', assignmentH1: 'Giảng dạy Toán 11, 12; Quản lý Tổ CM; Ôn thi TN THPT', isCN: false, q1_3: 70, specialStatus: '' },
+  { id: 'GV02', deptId: 'TOAN', name: 'Võ Thị Ngọc Nguyệt', roleTitle: 'Tổ phó CM', subject: 'Toán', assignmentH1: 'Nghỉ thai sản / hậu sản theo chế độ', isCN: false, q1_3: 0, specialStatus: 'Không xếp loại (Nghỉ hậu sản)' },
+  { id: 'GV03', deptId: 'TOAN', name: 'Trần Minh Huy', roleTitle: 'Giáo viên', subject: 'Toán', assignmentH1: 'Giảng dạy Toán khối 10, 11; Phụ đạo đại trà', isCN: false, q1_3: 68.5, specialStatus: '' },
+  { id: 'GV04', deptId: 'TOAN', name: 'Cao Thành Thái', roleTitle: 'Giáo viên', subject: 'Toán', assignmentH1: 'Giảng dạy Toán khối 10, 12; Bồi dưỡng HSG Toán', isCN: false, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV05', deptId: 'TOAN', name: 'Đinh Thị Lệ Hằng', roleTitle: 'Giáo viên', subject: 'Toán', assignmentH1: 'Giảng dạy Toán khối 11; Chủ nhiệm lớp', isCN: true, q1_3: 69.5, specialStatus: '' },
+  { id: 'GV06', deptId: 'TOAN', name: 'Nguyễn Phúc Hậu', roleTitle: 'Giáo viên', subject: 'Toán', assignmentH1: 'Giảng dạy Toán khối 10, 12; Ôn thi TN THPT', isCN: false, q1_3: 68.0, specialStatus: '' },
+  { id: 'GV07', deptId: 'TOAN', name: 'Nguyễn Thị Tuyền', roleTitle: 'Giáo viên', subject: 'Toán', assignmentH1: 'Giảng dạy Toán khối 10; Chủ nhiệm lớp', isCN: true, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV08', deptId: 'TOAN', name: 'Nguyễn Văn Út', roleTitle: 'Giáo viên', subject: 'Toán', assignmentH1: 'Giảng dạy Toán khối 11, 12; Phụ trách CLB Toán', isCN: false, q1_3: 68.5, specialStatus: '' },
+  { id: 'GV09', deptId: 'TOAN', name: 'Trần Quốc Thái', roleTitle: 'Giáo viên', subject: 'Toán', assignmentH1: 'Giảng dạy Toán khối 12; Chủ nhiệm lớp 12', isCN: true, q1_3: 69.5, specialStatus: '' },
+  { id: 'GV10', deptId: 'TOAN', name: 'Nguyễn Thị Hậu', roleTitle: 'Giáo viên', subject: 'Toán', assignmentH1: 'Giảng dạy Toán khối 11; Chủ nhiệm lớp', isCN: true, q1_3: 69.0, specialStatus: '' },
+
+  // 2. TỔ VẬT LÝ_CÔNG NGHỆ (7 GV)
+  { id: 'GV11', deptId: 'LY_CN', name: 'Đoàn Vĩnh Tường', roleTitle: 'Tổ trưởng CM', subject: 'Vật lí', assignmentH1: 'Giảng dạy Vật lí 11, 12; Quản lý Tổ CM; Ôn thi TN', isCN: false, q1_3: 69.5, specialStatus: '' },
+  { id: 'GV12', deptId: 'LY_CN', name: 'Nguyễn Thị Thu Hồng', roleTitle: 'Tổ phó CM', subject: 'Vật lí', assignmentH1: 'Giảng dạy Vật lí 12; Chủ nhiệm lớp 12; Hỗ trợ QL Tổ', isCN: true, q1_3: 69.5, specialStatus: '' },
+  { id: 'GV13', deptId: 'LY_CN', name: 'Phan Thị Như Ý', roleTitle: 'Tổ phó CM', subject: 'Vật lí', assignmentH1: 'Giảng dạy Vật lí 11; Chủ nhiệm lớp; Hỗ trợ QL Tổ', isCN: true, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV14', deptId: 'LY_CN', name: 'Nguyễn Việt Hương', roleTitle: 'Giáo viên', subject: 'Vật lí', assignmentH1: 'Giảng dạy Vật lí 10; Chủ nhiệm lớp', isCN: true, q1_3: 68.5, specialStatus: '' },
+  { id: 'GV15', deptId: 'LY_CN', name: 'Nguyễn Như Ngọc', roleTitle: 'Giáo viên', subject: 'Vật lí', assignmentH1: 'Giảng dạy Vật lí 10, 11; Chủ nhiệm lớp', isCN: true, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV16', deptId: 'LY_CN', name: 'Đoàn Tiến Sỉ', roleTitle: 'Giáo viên', subject: 'Vật lí', assignmentH1: 'Giảng dạy Vật lí 10, 12; Phụ trách thiết bị phòng thí nghiệm', isCN: false, q1_3: 68.0, specialStatus: '' },
+  { id: 'GV17', deptId: 'LY_CN', name: 'Lê Thị Giang', roleTitle: 'Giáo viên', subject: 'CN (Lí)', assignmentH1: 'Giảng dạy Công nghệ công nghiệp 10, 11, 12; Hướng dẫn STEM', isCN: false, q1_3: 68.5, specialStatus: '' },
+
+  // 3. TỔ HÓA HỌC_GDKT&PL (9 GV)
+  { id: 'GV18', deptId: 'HOA_KTPL', name: 'Võ Thái Tường Vi', roleTitle: 'Tổ trưởng CM', subject: 'Hóa học', assignmentH1: 'Giảng dạy Hóa học 11, 12; Chủ nhiệm lớp; Quản lý Tổ CM', isCN: true, q1_3: 70.0, specialStatus: '' },
+  { id: 'GV19', deptId: 'HOA_KTPL', name: 'Nguyễn Thành Nam', roleTitle: 'Giáo viên', subject: 'Hóa học', assignmentH1: 'Giảng dạy Hóa học theo định mức', isCN: false, q1_3: 69.5, specialStatus: '' },
+  { id: 'GV20', deptId: 'HOA_KTPL', name: 'Nguyễn Thị Hồng Phương', roleTitle: 'Giáo viên', subject: 'Hóa học', assignmentH1: 'Giảng dạy Hóa học 11; Chủ nhiệm lớp', isCN: true, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV21', deptId: 'HOA_KTPL', name: 'Lê Thị Kim Siêng', roleTitle: 'Giáo viên', subject: 'Hóa học', assignmentH1: 'Giảng dạy Hóa học 10; Chủ nhiệm lớp', isCN: true, q1_3: 68.5, specialStatus: '' },
+  { id: 'GV22', deptId: 'HOA_KTPL', name: 'Nguyễn Thị Hoàng Oanh', roleTitle: 'Giáo viên', subject: 'Hóa học', assignmentH1: 'Giảng dạy Hóa học 10, 12; Phụ trách phòng thực hành Hóa', isCN: false, q1_3: 68.5, specialStatus: '' },
+  { id: 'GV23', deptId: 'HOA_KTPL', name: 'Phạm Thị Thuỳ Trang', roleTitle: 'Giáo viên', subject: 'Hóa học', assignmentH1: 'Giảng dạy Hóa học 12; Chủ nhiệm lớp 12', isCN: true, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV24', deptId: 'HOA_KTPL', name: 'Nguyễn Thị Bình', roleTitle: 'Tổ phó CM', subject: 'GDKT&PL', assignmentH1: 'Giảng dạy GDKT&PL 10, 11, 12; Tổ phó CM', isCN: false, q1_3: 69.5, specialStatus: '' },
+  { id: 'GV25', deptId: 'HOA_KTPL', name: 'Trần Quang Vũ', roleTitle: 'Giáo viên', subject: 'GDKT&PL', assignmentH1: 'Giảng dạy GDKT&PL 10, 11; Tư vấn tâm lý/pháp luật học đường', isCN: false, q1_3: 68.0, specialStatus: '' },
+  { id: 'GV26', deptId: 'HOA_KTPL', name: 'Dương Thị Mai Nở', roleTitle: 'Giáo viên', subject: 'GDKT&PL', assignmentH1: 'Giảng dạy GDKT&PL 11, 12; Chủ nhiệm lớp', isCN: true, q1_3: 69.0, specialStatus: '' },
+
+  // 4. TỔ SINH HỌC_LỊCH SỬ_CÔNG NGHỆ (9 GV)
+  { id: 'GV27', deptId: 'SINH_SU_CN', name: 'Đỗ Thị Kim Thoa', roleTitle: 'Tổ trưởng CM', subject: 'Sinh học', assignmentH1: 'Giảng dạy Sinh học 11, 12; Quản lý Tổ CM; Bồi dưỡng HSG', isCN: false, q1_3: 70.0, specialStatus: '' },
+  { id: 'GV28', deptId: 'SINH_SU_CN', name: 'Phạm Thị Ánh Phương', roleTitle: 'Bí thư Đoàn trường', subject: 'Sinh học', assignmentH1: 'Giảng dạy Sinh học theo định mức; Công tác Đoàn thanh niên', isCN: false, q1_3: 69.5, specialStatus: '' },
+  { id: 'GV29', deptId: 'SINH_SU_CN', name: 'Lê Thị Yến Ly', roleTitle: 'Giáo viên', subject: 'Sinh học', assignmentH1: 'Giảng dạy Sinh học 10, 11; Chủ nhiệm lớp', isCN: true, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV30', deptId: 'SINH_SU_CN', name: 'Võ Thị Thúy Huỳnh', roleTitle: 'Giáo viên', subject: 'Sinh học', assignmentH1: 'Giảng dạy Sinh học 11, 12; Chủ nhiệm lớp', isCN: true, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV31', deptId: 'SINH_SU_CN', name: 'Huỳnh Thị Việt Nữ', roleTitle: 'Giáo viên', subject: 'Sinh học', assignmentH1: 'Giảng dạy Sinh học 10; Chủ nhiệm lớp', isCN: true, q1_3: 68.5, specialStatus: '' },
+  { id: 'GV32', deptId: 'SINH_SU_CN', name: 'Đỗ Ngọc Thảo', roleTitle: 'Giáo viên', subject: 'CN (Sinh)', assignmentH1: 'Giảng dạy Công nghệ nông nghiệp 10, 11; Chăm sóc vườn thực nghiệm', isCN: false, q1_3: 68.5, specialStatus: '' },
+  { id: 'GV33', deptId: 'SINH_SU_CN', name: 'Tiêu Cẩm Vân', roleTitle: 'Giáo viên', subject: 'Lịch sử', assignmentH1: 'Giảng dạy Lịch sử 10, 12; Ôn thi TN THPT môn Lịch sử', isCN: false, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV34', deptId: 'SINH_SU_CN', name: 'Lưu Kim Ngọc', roleTitle: 'Tổ phó CM', subject: 'Lịch sử', assignmentH1: 'Giảng dạy Lịch sử 11, 12; Chủ nhiệm lớp; Tổ phó CM', isCN: true, q1_3: 69.5, specialStatus: '' },
+  { id: 'GV35', deptId: 'SINH_SU_CN', name: 'Đặng Quang Đáng', roleTitle: 'Giáo viên', subject: 'Lịch sử', assignmentH1: 'Giảng dạy Lịch sử 10, 11; Giáo dục địa phương An Giang', isCN: false, q1_3: 68.5, specialStatus: '' },
+
+  // 5. TỔ TIẾNG ANH (9 GV)
+  { id: 'GV36', deptId: 'ANH', name: 'Phan Nguyễn Việt Thi', roleTitle: 'Tổ trưởng CM', subject: 'Tiếng Anh', assignmentH1: 'Giảng dạy Tiếng Anh 11, 12; Quản lý Tổ CM; CLB Tiếng Anh', isCN: false, q1_3: 70.0, specialStatus: '' },
+  { id: 'GV37', deptId: 'ANH', name: 'Phan Bích Thủy', roleTitle: 'Tổ trưởng CM', subject: 'Tiếng Anh', assignmentH1: 'Giảng dạy Tiếng Anh 12; Chủ nhiệm lớp 12; Điều hành chuyên môn', isCN: true, q1_3: 69.5, specialStatus: '' },
+  { id: 'GV38', deptId: 'ANH', name: 'Trần Thị Hạnh', roleTitle: 'Tổ phó CM', subject: 'Tiếng Anh', assignmentH1: 'Giảng dạy Tiếng Anh 11; Chủ nhiệm lớp; Tổ phó CM', isCN: true, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV39', deptId: 'ANH', name: 'Võ Trần Thành Lộc', roleTitle: 'Phó Bí thư Đoàn', subject: 'Tiếng Anh', assignmentH1: 'Giảng dạy Tiếng Anh 10, 11; Phó Bí thư Đoàn trường', isCN: false, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV40', deptId: 'ANH', name: 'Trần Thị Bích Phượng', roleTitle: 'Giáo viên', subject: 'Tiếng Anh', assignmentH1: 'Giảng dạy Tiếng Anh 10; Chủ nhiệm lớp', isCN: true, q1_3: 68.5, specialStatus: '' },
+  { id: 'GV41', deptId: 'ANH', name: 'Bùi Ngọc Thắm', roleTitle: 'Giáo viên', subject: 'Tiếng Anh', assignmentH1: 'Nghỉ thai sản / hậu sản theo chế độ', isCN: true, q1_3: 0, specialStatus: 'Không xếp loại (Nghỉ hậu sản)' },
+  { id: 'GV42', deptId: 'ANH', name: 'Trương Thị Bích Thủy', roleTitle: 'Giáo viên', subject: 'Tiếng Anh', assignmentH1: 'Giảng dạy Tiếng Anh 11; Chủ nhiệm lớp', isCN: true, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV43', deptId: 'ANH', name: 'Nguyễn Mỹ Khánh', roleTitle: 'Giáo viên', subject: 'Tiếng Anh', assignmentH1: 'Giảng dạy Tiếng Anh 10, 12; Bồi dưỡng HSG Tiếng Anh', isCN: false, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV44', deptId: 'ANH', name: 'Nguyễn Thị Trúc Châu', roleTitle: 'Giáo viên', subject: 'Tiếng Anh', assignmentH1: 'Giảng dạy Tiếng Anh 10, 11; Chủ nhiệm lớp', isCN: true, q1_3: 68.5, specialStatus: '' },
+
+  // 6. TỔ NGỮ VĂN (8 GV)
+  { id: 'GV45', deptId: 'VAN', name: 'Nguyễn Thị Tuyết Nhung', roleTitle: 'Tổ trưởng CM', subject: 'Ngữ văn', assignmentH1: 'Giảng dạy Ngữ văn 11, 12; Quản lý Tổ CM; Ôn thi TN', isCN: false, q1_3: 70.0, specialStatus: '' },
+  { id: 'GV46', deptId: 'VAN', name: 'Trà Thúy Trinh', roleTitle: 'Tổ phó CM', subject: 'Ngữ văn', assignmentH1: 'Giảng dạy Ngữ văn 12; Chủ nhiệm lớp 12; Tổ phó CM', isCN: true, q1_3: 69.5, specialStatus: '' },
+  { id: 'GV47', deptId: 'VAN', name: 'Nguyễn Thị Tình', roleTitle: 'Giáo viên', subject: 'Ngữ văn', assignmentH1: 'Giảng dạy Ngữ văn 11; Chủ nhiệm lớp', isCN: true, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV48', deptId: 'VAN', name: 'Nguyễn Văn Tí', roleTitle: 'Giáo viên', subject: 'Ngữ văn', assignmentH1: 'Giảng dạy Ngữ văn 10, 12; Phụ trách CLB Văn học & Báo tường', isCN: false, q1_3: 68.5, specialStatus: '' },
+  { id: 'GV49', deptId: 'VAN', name: 'Dương Thị Thanh Thảo', roleTitle: 'Giáo viên', subject: 'Ngữ văn', assignmentH1: 'Giảng dạy Ngữ văn 10; Chủ nhiệm lớp', isCN: true, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV50', deptId: 'VAN', name: 'Trần Thị Niềm', roleTitle: 'Giáo viên', subject: 'Ngữ văn', assignmentH1: 'Giảng dạy Ngữ văn 11; Chủ nhiệm lớp', isCN: true, q1_3: 68.5, specialStatus: '' },
+  { id: 'GV51', deptId: 'VAN', name: 'Lê Thị Diễm Trinh', roleTitle: 'Giáo viên', subject: 'Ngữ văn', assignmentH1: 'Giảng dạy Ngữ văn 10, 11; Chủ nhiệm lớp', isCN: true, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV52', deptId: 'VAN', name: 'Nguyễn Thị Xinh Nguyệt', roleTitle: 'Giáo viên', subject: 'Ngữ văn', assignmentH1: 'Giảng dạy Ngữ văn 10, 12; Bồi dưỡng HSG Ngữ văn', isCN: false, q1_3: 69.0, specialStatus: '' },
+
+  // 7. TỔ TIN HỌC (3 GV)
+  { id: 'GV53', deptId: 'TIN', name: 'Trương Kiếm Minh', roleTitle: 'Tổ trưởng CM', subject: 'Tin học', assignmentH1: 'Giảng dạy Tin học 11, 12; Quản lý Tổ CM; Quản trị hệ thống CNTT', isCN: false, q1_3: 70.0, specialStatus: '' },
+  { id: 'GV54', deptId: 'TIN', name: 'Đặng Thị Bích Tuyền', roleTitle: 'Giáo viên', subject: 'Tin học', assignmentH1: 'Giảng dạy Tin học 10, 11; Chủ nhiệm lớp', isCN: true, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV55', deptId: 'TIN', name: 'Trần Phước Điền', roleTitle: 'Giáo viên', subject: 'Tin học', assignmentH1: 'Giảng dạy Tin học 10, 12; Bồi dưỡng Tin học trẻ & KHKT', isCN: false, q1_3: 69.0, specialStatus: '' },
+
+  // 8. TỔ GDTC_GDQP&AN_ĐỊA LÍ (8 GV)
+  { id: 'GV56', deptId: 'TD_QP_DIA', name: 'Trần Trung Hiếu', roleTitle: 'Tổ trưởng CM', subject: 'GDTC', assignmentH1: 'Giảng dạy GDTC 11, 12; Quản lý Tổ CM; Huấn luyện Hội khỏe Phù Đổng', isCN: false, q1_3: 69.5, specialStatus: '' },
+  { id: 'GV57', deptId: 'TD_QP_DIA', name: 'Nguyễn Ngọc Quốc Dũng', roleTitle: 'Giáo viên', subject: 'GDTC - GDQP_AN', assignmentH1: 'Giảng dạy GDTC & GDQP-AN; Phụ trách an ninh trật tự học đường', isCN: false, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV58', deptId: 'TD_QP_DIA', name: 'Đặng Quang Minh', roleTitle: 'Giáo viên', subject: 'GDTC', assignmentH1: 'Giảng dạy GDTC 10, 11; Phụ trách CLB Thể thao học đường', isCN: false, q1_3: 68.5, specialStatus: '' },
+  { id: 'GV59', deptId: 'TD_QP_DIA', name: 'Đỗ Quốc Cường', roleTitle: 'Giáo viên', subject: 'GDTC - GDQP_AN', assignmentH1: 'Giảng dạy GDTC & GDQP-AN; Quản lý kho thiết bị QP-AN', isCN: false, q1_3: 68.5, specialStatus: '' },
+  { id: 'GV60', deptId: 'TD_QP_DIA', name: 'Nguyễn Văn Chờ', roleTitle: 'Giáo viên', subject: 'GDTC', assignmentH1: 'Giảng dạy GDTC 10, 12; Tổ chức giải thể thao cấp trường', isCN: false, q1_3: 68.5, specialStatus: '' },
+  { id: 'GV61', deptId: 'TD_QP_DIA', name: 'Nguyễn Thị Tuyết Minh', roleTitle: 'Tổ phó CM', subject: 'Địa lí', assignmentH1: 'Giảng dạy Địa lí 11, 12; Tổ phó CM; Ôn thi TN THPT Địa lí', isCN: false, q1_3: 69.5, specialStatus: '' },
+  { id: 'GV62', deptId: 'TD_QP_DIA', name: 'Nguyễn Thị Vân Anh', roleTitle: 'Giáo viên', subject: 'Địa lí', assignmentH1: 'Giảng dạy Địa lí 10, 11; Chủ nhiệm lớp', isCN: true, q1_3: 69.0, specialStatus: '' },
+  { id: 'GV63', deptId: 'TD_QP_DIA', name: 'Nhan Thị Huyền Trang', roleTitle: 'Giáo viên', subject: 'Địa lí', assignmentH1: 'Nghỉ thai sản / hậu sản theo chế độ', isCN: false, q1_3: 0, specialStatus: 'Không xếp loại (Nghỉ hậu sản)' }
+];
+
+// Điểm mẫu thực tế từ sheet thầy Trương Văn Hùng (GV01)
+const HUNG_SAMPLE_SCORES = {
+  '1.1': { gv: 2, ttcm: 2, ht: 2, evidence: 'Hồ sơ theo dõi thi đua của HĐ thi đua', note: 'Chấp hành nghiêm túc nội quy ngành, trường' },
+  '1.2': { gv: 2, ttcm: 2, ht: 2, evidence: 'Hồ sơ theo dõi thi đua của HĐ thi đua', note: 'Lập trường vững vàng, lối sống mẫu mực' },
+  '1.3': { gv: 2, ttcm: 2, ht: 2, evidence: 'Hồ sơ theo dõi thi đua của HĐ thi đua', note: 'Thực hiện đúng chuẩn mực đạo đức nhà giáo' },
+  '1.4': { gv: 2, ttcm: 2, ht: 2, evidence: 'Biên bản họp Tổ Toán & Công đoàn', note: 'Đoàn kết, hỗ trợ đồng nghiệp trong tổ' },
+  '1.5': { gv: 2, ttcm: 2, ht: 2, evidence: 'Bản kê khai tài sản & Phân công CM', note: 'Hoàn thành đầy đủ báo cáo và kê khai' },
+  '2.1': { gv: 5, ttcm: 5, ht: 5, evidence: 'Hồ sơ CM, Sổ tay OneNote Tổ Toán', note: 'Vững vàng chuyên môn, ứng dụng tốt CNTT' },
+  '2.2': { gv: 4, ttcm: 4, ht: 4, evidence: 'Kế hoạch năm học Tổ Toán', note: 'Điều phối kịp thời kế hoạch chuyên môn Tổ Toán' },
+  '2.3': { gv: 3, ttcm: 3, ht: 3, evidence: 'Nghị quyết họp Tổ Toán hàng tháng', note: 'Chủ động tham mưu, giữ gìn đoàn kết nội bộ tổ' },
+  '2.4': { gv: 3, ttcm: 3, ht: 3, evidence: 'Hồ sơ theo dõi HĐ thi đua', note: 'Thái độ chuẩn mực, minh bạch với HS và PHHS' },
+  '3.1': { gv: 2, ttcm: 2, ht: 2, evidence: 'Hệ thống ngân hàng đề & OneNote số Tổ Toán', note: 'Xây dựng quy trình số hóa hồ sơ và ngân hàng đề 12' },
+  '3.2': { gv: 1.5, ttcm: 1.5, ht: 1.5, evidence: 'Đánh giá cuối năm của BGH', note: 'Nêu cao tinh thần trách nhiệm người đứng đầu tổ' },
+  '3.3': { gv: 1.5, ttcm: 1.5, ht: 1.5, evidence: 'Kế hoạch triển khai chương trình GDPT 2018', note: 'Tiên phong áp dụng AI trong biên soạn học liệu Toán' },
+  '4.1': { gv: 8, ttcm: 8, ht: 8, evidence: 'Sổ đầu bài điện tử & Bảng tính tiết dạy', note: 'Đảm bảo 100% định mức tiết dạy và đúng PPCT' },
+  '4.2': { gv: 6, ttcm: 6, ht: 6, evidence: 'Sổ đầu bài & Hồ sơ thi đua', note: 'Tiết dạy an toàn, tích cực hỗ trợ HS yếu bộ môn Toán' },
+  '4.3': { gv: 4, ttcm: 4, ht: 4, evidence: 'Kế hoạch chuyên đề STEM Toán học', note: 'Phối hợp tốt GVCN; tổ chức chuyên đề STEM cấp tổ' },
+  '4.4a': { gv: 5, ttcm: 5, ht: 5, evidence: 'QĐ phân công TTCM & Hồ sơ kiểm tra nội bộ', note: 'Điều hành Tổ Toán hiệu quả, kiểm tra hồ sơ đúng hạn' },
+  '4.4b': { gv: 0, ttcm: 0, ht: 0, evidence: 'Không kiêm nhiệm chủ nhiệm', note: 'Khóa tự động do không kiêm nhiệm CN' },
+  '5.1': { gv: 8, ttcm: 8, ht: 8, evidence: 'Thống kê điểm bộ môn VnEdu cuối năm', note: 'Tỷ lệ trên TB vượt chỉ tiêu đầu năm < +5%' },
+  '5.2a': { gv: 5, ttcm: 5, ht: 5, evidence: 'Sổ theo dõi phụ đạo HS chưa đạt lớp 11, 12', note: 'Giảm rõ rệt tỷ lệ HS chưa đạt qua HKII' },
+  '5.2b': { gv: 0, ttcm: 0, ht: 0, evidence: 'Không kiêm nhiệm chủ nhiệm', note: 'Khóa tự động do không kiêm nhiệm CN' },
+  '5.3': { gv: 8, ttcm: 8, ht: 8, evidence: 'Kho học liệu số OneNote Tổ Toán & Đề ôn TN', note: 'Quản trị tốt OneNote tổ và đóng góp ngân hàng đề TN' },
+  '5.4': { gv: 4, ttcm: 4, ht: 4, evidence: 'QĐ công nhận SKKN cấp ngành & GVG cấp tỉnh', note: 'Đạt SKKN cấp cơ sở/ngành và danh hiệu chuyên môn' },
+  '5.5': { gv: 0, ttcm: 0, ht: 0, evidence: 'Chưa có HS đạt giải cấp tỉnh năm học này', note: '' },
+  '6.1': { gv: 8, ttcm: 8, ht: 8, evidence: 'Kho KHBD trên OneNote Tổ Toán', note: 'Cập nhật KHBD đầy đủ, đúng tiến độ, tích hợp năng lực số' },
+  '6.2': { gv: 7, ttcm: 7, ht: 7, evidence: 'Nhật ký nhập điểm trên VnEdu', note: 'Chấm trả bài đúng hạn, nhập điểm chính xác' }
+};
+
+/**
+ * ============================================================================
+ * 3. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ LOCALSTORAGE
+ * ============================================================================
+ */
+const STORAGE_KEY = 'VTT_EVAL_2026_2027_V1';
+
+let appState = {
+  role: 'GV', // 'GV' | 'TTCM' | 'HT'
+  subView: 'dashboard', // 'dashboard' | 'sheet' (áp dụng cho TTCM & HT)
+  selectedDeptId: 'TOAN',
+  selectedTeacherId: 'GV01',
+  ceilingRate: 0.20, // 0.20 (20% chuẩn) hoặc 0.25 (25% khi trường đạt HTXSNV)
+  pinRequired: true,
+  rolePins: {
+    GV: '1111',
+    TTCM: '2222',
+    HT: '2026@'
+  },
+  records: {} // map teacherId -> record
+};
+
+let pendingRoleSwitch = null;
+
+function createInitialRecord(teacher) {
+  const isExempt = Boolean(teacher.specialStatus);
+  const scores = {};
+
+  ALL_CRITERIA_ITEMS.forEach(item => {
+    const isApplicable =
+      item.branch === 'ALL' ||
+      (item.branch === 'CN' && teacher.isCN) ||
+      (item.branch === 'NON_CN' && !teacher.isCN);
+
+    if (teacher.id === 'GV01' && HUNG_SAMPLE_SCORES[item.id]) {
+      scores[item.id] = { ...HUNG_SAMPLE_SCORES[item.id] };
+    } else if (isExempt || !isApplicable) {
+      scores[item.id] = {
+        gv: 0,
+        ttcm: 0,
+        ht: 0,
+        evidence: !isApplicable ? 'Không áp dụng theo phân công CN' : teacher.specialStatus,
+        note: ''
+      };
+    } else {
+      // Khởi tạo dữ liệu mẫu hợp lý dựa trên ĐTB Quý I-III của giáo viên để có số liệu trực quan toàn trường
+      const ratio = teacher.q1_3 >= 69.5 ? 0.94 : (teacher.q1_3 >= 68.5 ? 0.88 : 0.84);
+      let baseScore = Math.round((item.max * ratio) * 2) / 2;
+      if (item.id === '5.4') baseScore = teacher.q1_3 >= 69.5 ? 2 : 1;
+      if (item.id === '5.5') baseScore = teacher.q1_3 >= 70 ? 1 : 0;
+      if (item.id === '5.1') baseScore = teacher.q1_3 >= 69.5 ? 8.5 : 8;
+      if (baseScore > item.max) baseScore = item.max;
+
+      scores[item.id] = {
+        gv: baseScore,
+        ttcm: baseScore,
+        ht: baseScore,
+        evidence: item.defaultEvidence || '',
+        note: ''
+      };
+    }
+  });
+
+  return {
+    isCN: teacher.isCN,
+    q1_3: teacher.q1_3,
+    assignmentH1: teacher.assignmentH1,
+    specialStatus: teacher.specialStatus || '', // '' | 'Không xếp loại (Nghỉ hậu sản)' | ...
+    article12_4Violation: false, // Khoản 4 Điều 12 NĐ 233/2026/NĐ-CP
+    article12_4Reason: '',
+    officialRankOverride: 'AUTO', // 'AUTO' | 'HTXSNV' | 'HTTNV' | 'HTNV' | 'KHTNV' | 'KXL'
+    rewardProposal: teacher.id === 'GV01' ? 'Chiến sĩ thi đua cơ sở' : (teacher.q1_3 >= 69.5 && !isExempt ? 'Lao động tiên tiến' : ''),
+    ttcmGeneralNote: teacher.id === 'GV01' ? 'Thầy Hùng hoàn thành xuất sắc nhiệm vụ giảng dạy và điều hành Tổ Toán.' : '',
+    htGeneralNote: teacher.id === 'GV01' ? 'Nhất trí với đề xuất của Tổ Toán.' : '',
+    scores
+  };
+}
+
+function initStore() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      appState = { ...appState, ...parsed };
+      // Đảm bảo đủ 63 GV
+      if (!appState.rolePins) {
+        appState.rolePins = { GV: '1111', TTCM: '2222', HT: '2026@' };
+      }
+      if (typeof appState.pinRequired !== 'boolean') {
+        appState.pinRequired = true;
+      }
+      RAW_TEACHERS.forEach(t => {
+        if (!appState.records[t.id]) {
+          appState.records[t.id] = createInitialRecord(t);
+        }
+      });
+      return;
+    } catch (e) {
+      console.error('Lỗi đọc localStorage, khởi tạo lại:', e);
+    }
+  }
+  RAW_TEACHERS.forEach(t => {
+    appState.records[t.id] = createInitialRecord(t);
+  });
+  saveStore();
+}
+
+function saveStore() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) {
+    console.error('Không thể lưu vào localStorage:', e);
+  }
+}
+
+/**
+ * ============================================================================
+ * 4. HÀM TÍNH TOÁN ĐIỂM SỐ, ĐỐI CHIẾU NHÓM & XẾP LOẠI TỰ ĐỘNG
+ * ============================================================================
+ */
+function isItemApplicable(item, isCN) {
+  if (item.branch === 'ALL') return true;
+  if (item.branch === 'CN') return isCN === true;
+  if (item.branch === 'NON_CN') return isCN === false;
+  return true;
+}
+
+function calculateTeacherSummary(teacherId) {
+  const teacher = RAW_TEACHERS.find(t => t.id === teacherId);
+  const rec = appState.records[teacherId];
+  const isCN = rec.isCN;
+
+  const levels = ['gv', 'ttcm', 'ht'];
+  const totals = { gv: 0, ttcm: 0, ht: 0 };
+  const part1 = { gv: 0, ttcm: 0, ht: 0 };
+  const part2 = { gv: 0, ttcm: 0, ht: 0 };
+  const group1 = { gv: 0, ttcm: 0, ht: 0 }; // Chuẩn 70đ (Phần I + Nhóm II.A + Nhóm II.C)
+  const group2 = { gv: 0, ttcm: 0, ht: 0 }; // Chuẩn 14đ (5.2a/5.2b + 5.3)
+  const group3 = { gv: 0, ttcm: 0, ht: 0 }; // Chuẩn 16đ (5.1 + 5.4 + 5.5)
+
+  CRITERIA_STRUCTURE.forEach(part => {
+    part.groups.forEach(group => {
+      group.items.forEach(item => {
+        const active = isItemApplicable(item, isCN);
+        levels.forEach(lvl => {
+          const val = active ? (parseFloat(rec.scores[item.id]?.[lvl]) || 0) : 0;
+          totals[lvl] = round2(totals[lvl] + val);
+          if (part.partId === 'P1') part1[lvl] = round2(part1[lvl] + val);
+          if (part.partId === 'P2') part2[lvl] = round2(part2[lvl] + val);
+          if (item.groupNum === 1) group1[lvl] = round2(group1[lvl] + val);
+          if (item.groupNum === 2) group2[lvl] = round2(group2[lvl] + val);
+          if (item.groupNum === 3) group3[lvl] = round2(group3[lvl] + val);
+        });
+      });
+    });
+  });
+
+  // Tính xếp loại tự động theo điểm từng cấp
+  const autoRanks = {};
+  levels.forEach(lvl => {
+    autoRanks[lvl] = getRankFromScore(totals[lvl], rec);
+  });
+
+  // Xếp loại chính thức của Hiệu trưởng (có xét override)
+  let finalRank = autoRanks.ht;
+  if (rec.officialRankOverride && rec.officialRankOverride !== 'AUTO') {
+    const mapOverride = {
+      'HTXSNV': 'Hoàn thành xuất sắc NV',
+      'HTTNV': 'Hoàn thành tốt NV',
+      'HTNV': 'Hoàn thành NV',
+      'KHTNV': 'Không hoàn thành NV',
+      'KXL': 'Không xếp loại'
+    };
+    finalRank = mapOverride[rec.officialRankOverride] || autoRanks.ht;
+  }
+
+  return {
+    teacher,
+    rec,
+    totals,
+    part1,
+    part2,
+    group1,
+    group2,
+    group3,
+    autoRanks,
+    finalRank,
+    diffQ13_gv: round2(group1.gv - (parseFloat(rec.q1_3) || 0)),
+    diffQ13_ttcm: round2(group1.ttcm - (parseFloat(rec.q1_3) || 0)),
+    diffQ13_ht: round2(group1.ht - (parseFloat(rec.q1_3) || 0))
+  };
+}
+
+function getRankFromScore(score, rec) {
+  if (rec.specialStatus && rec.specialStatus.toLowerCase().includes('không xếp loại')) {
+    return 'Không xếp loại';
+  }
+  if (rec.article12_4Violation) {
+    return 'Không hoàn thành NV';
+  }
+  if (score >= 90) return 'Hoàn thành xuất sắc NV';
+  if (score >= 70) return 'Hoàn thành tốt NV';
+  if (score >= 50) return 'Hoàn thành NV';
+  return 'Không hoàn thành NV';
+}
+
+function getRankBadgeHTML(rank) {
+  if (rank === 'Hoàn thành xuất sắc NV') {
+    return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">★ Hoàn thành xuất sắc NV</span>`;
+  }
+  if (rank === 'Hoàn thành tốt NV') {
+    return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 border border-blue-300">Hoàn thành tốt NV</span>`;
+  }
+  if (rank === 'Hoàn thành NV') {
+    return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300">Hoàn thành NV</span>`;
+  }
+  if (rank === 'Không hoàn thành NV') {
+    return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300">✕ Không hoàn thành NV</span>`;
+  }
+  return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-200 text-slate-700 border border-slate-300">${rank || 'Không xếp loại'}</span>`;
+}
+
+function round2(num) {
+  return Math.round((num + Number.EPSILON) * 100) / 100;
+}
+
+/**
+ * ============================================================================
+ * 5. ĐIỀU HƯỚNG & TƯƠNG TÁC GIAO DIỆN
+ * ============================================================================
+ */
+const ROLE_LABELS_VI = {
+  'GV': '1. Giáo viên',
+  'TTCM': '2. TTCM',
+  'HT': '3. Hiệu trưởng'
+};
+
+function setRole(newRole) {
+  if (newRole === appState.role) return;
+  if (!appState.pinRequired) {
+    commitRoleSwitch(newRole);
+    return;
+  }
+  pendingRoleSwitch = newRole;
+  document.getElementById('role-pin-title').textContent = `Xác thực mã PIN — ${ROLE_LABELS_VI[newRole]}`;
+  document.getElementById('role-pin-desc').textContent = `Nhập mã PIN dành riêng cho vai trò "${ROLE_LABELS_VI[newRole]}" để mở khóa.`;
+  document.getElementById('role-pin-input').value = '';
+  document.getElementById('role-pin-error').classList.add('hidden');
+  document.getElementById('role-pin-modal').classList.remove('hidden');
+  setTimeout(() => document.getElementById('role-pin-input').focus(), 60);
+}
+
+function verifyRolePin() {
+  if (!pendingRoleSwitch) return;
+  const inputVal = document.getElementById('role-pin-input').value.trim();
+  const expected = (appState.rolePins && appState.rolePins[pendingRoleSwitch]) || '';
+  if (inputVal === expected) {
+    const target = pendingRoleSwitch;
+    closeRolePinModal();
+    commitRoleSwitch(target);
+  } else {
+    document.getElementById('role-pin-error').classList.remove('hidden');
+    document.getElementById('role-pin-input').select();
+  }
+}
+
+function closeRolePinModal() {
+  pendingRoleSwitch = null;
+  document.getElementById('role-pin-modal').classList.add('hidden');
+}
+
+function commitRoleSwitch(newRole) {
+  appState.role = newRole;
+  if (newRole === 'GV') {
+    appState.subView = 'sheet';
+  } else {
+    appState.subView = 'dashboard';
+  }
+  saveStore();
+  renderAll();
+  const roleNames = {
+    'GV': '1. Giáo viên (tự đánh giá)',
+    'TTCM': '2. TTCM (đánh giá tổ chuyên môn)',
+    'HT': '3. Hiệu trưởng Trần Nguyễn Khái Hưng (phê duyệt)'
+  };
+  showToast(`Đã mở khóa vai trò ${roleNames[newRole]}`, 'info');
+}
+
+function togglePinGate() {
+  appState.pinRequired = !appState.pinRequired;
+  saveStore();
+  renderTopControls();
+  showToast(
+    appState.pinRequired
+      ? '🔐 Đã BẬT kiểm tra mã PIN riêng cho 1. Giáo viên, 2. TTCM, 3. Hiệu trưởng.'
+      : '🔓 Đã TẮT kiểm tra mã PIN khi chuyển vai trò.',
+    'info'
+  );
+}
+
+function openPinConfigModal() {
+  const pins = appState.rolePins || { GV: '1111', TTCM: '2222', HT: '2026@' };
+  document.getElementById('cfg-pin-GV').value = pins.GV;
+  document.getElementById('cfg-pin-TTCM').value = pins.TTCM;
+  document.getElementById('cfg-pin-HT').value = pins.HT;
+  document.getElementById('pin-config-modal').classList.remove('hidden');
+}
+
+function closePinConfigModal() {
+  document.getElementById('pin-config-modal').classList.add('hidden');
+}
+
+function savePinConfig() {
+  const gvPin = document.getElementById('cfg-pin-GV').value.trim();
+  const ttcmPin = document.getElementById('cfg-pin-TTCM').value.trim();
+  const htPin = document.getElementById('cfg-pin-HT').value.trim();
+  if (!gvPin || !ttcmPin || !htPin) {
+    showToast('Vui lòng nhập đầy đủ mã PIN cho cả 3 vai trò!', 'error');
+    return;
+  }
+  appState.rolePins = { GV: gvPin, TTCM: ttcmPin, HT: htPin };
+  saveStore();
+  closePinConfigModal();
+  showToast('Đã lưu mã PIN riêng cho 1. Giáo viên, 2. TTCM và 3. Hiệu trưởng!', 'success');
+}
+
+function setSubView(view) {
+  appState.subView = view;
+  saveStore();
+  renderAll();
+}
+
+function handleDeptChange(deptId) {
+  appState.selectedDeptId = deptId;
+  const firstTeacherInDept = RAW_TEACHERS.find(t => t.deptId === deptId);
+  if (firstTeacherInDept) {
+    appState.selectedTeacherId = firstTeacherInDept.id;
+  }
+  saveStore();
+  renderAll();
+}
+
+function handleTeacherChange(teacherId) {
+  appState.selectedTeacherId = teacherId;
+  const teacher = RAW_TEACHERS.find(t => t.id === teacherId);
+  if (teacher) {
+    appState.selectedDeptId = teacher.deptId;
+  }
+  if (appState.role !== 'GV') {
+    appState.subView = 'sheet';
+  }
+  saveStore();
+  renderAll();
+}
+
+function openTeacherSheet(teacherId) {
+  appState.selectedTeacherId = teacherId;
+  const teacher = RAW_TEACHERS.find(t => t.id === teacherId);
+  if (teacher) {
+    appState.selectedDeptId = teacher.deptId;
+  }
+  appState.subView = 'sheet';
+  saveStore();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setCeilingRate(rate) {
+  appState.ceilingRate = parseFloat(rate);
+  saveStore();
+  renderAll();
+  showToast(`Đã cập nhật tỷ lệ trần HTXSNV toàn trường: ${(appState.ceilingRate * 100).toFixed(0)}%`, 'success');
+}
+
+/**
+ * Cập nhật điểm số từng tiêu chí
+ */
+function updateScore(teacherId, itemId, level, rawValue) {
+  const rec = appState.records[teacherId];
+  const item = ALL_CRITERIA_ITEMS.find(i => i.id === itemId);
+  if (!rec || !item) return;
+
+  if (!isItemApplicable(item, rec.isCN)) {
+    rec.scores[itemId][level] = 0;
+    saveStore();
+    renderAll();
+    return;
+  }
+
+  let val = parseFloat(rawValue);
+  if (isNaN(val)) val = 0;
+
+  if (val < 0) {
+    val = 0;
+    showToast(`Điểm tiêu chí ${item.code} không được nhỏ hơn 0.`, 'error');
+  }
+
+  if (val > item.max) {
+    showToast(`⚠️ CẢNH BÁO: Tiêu chí ${item.code} chỉ có điểm tối đa là ${item.max}đ! Hệ thống đã tự điều chỉnh về ${item.max}đ.`, 'error');
+    val = item.max;
+  }
+
+  rec.scores[itemId][level] = round2(val);
+  saveStore();
+  broadcastRecordUpdate(teacherId);
+  renderAll();
+}
+
+function updateField(teacherId, itemId, field, value) {
+  const rec = appState.records[teacherId];
+  if (!rec || !rec.scores[itemId]) return;
+  rec.scores[itemId][field] = value;
+  saveStore();
+}
+
+function updateTeacherMeta(teacherId, key, value) {
+  const rec = appState.records[teacherId];
+  if (!rec) return;
+  rec[key] = value;
+
+  // Nếu đổi trạng thái Chủ nhiệm, tự động khóa/mở nhánh 4.4a/4.4b và 5.2a/5.2b
+  if (key === 'isCN') {
+    ALL_CRITERIA_ITEMS.forEach(item => {
+      if (!isItemApplicable(item, value)) {
+        rec.scores[item.id].gv = 0;
+        rec.scores[item.id].ttcm = 0;
+        rec.scores[item.id].ht = 0;
+      }
+    });
+    showToast(`Đã cập nhật trạng thái Kiêm nhiệm Chủ nhiệm: ${value ? 'CÓ' : 'KHÔNG'}. Hệ thống đã tự động khóa/mở các tiêu chí phân nhánh.`, 'info');
+  }
+
+  saveStore();
+  broadcastRecordUpdate(teacherId);
+  renderAll();
+}
+
+/**
+ * Nút điền nhanh điểm tối đa cho GV tự đánh giá
+ */
+function fillMaxScoresForGV(teacherId) {
+  const rec = appState.records[teacherId];
+  if (!rec) return;
+  ALL_CRITERIA_ITEMS.forEach(item => {
+    if (isItemApplicable(item, rec.isCN)) {
+      rec.scores[item.id].gv = item.max;
+    } else {
+      rec.scores[item.id].gv = 0;
+    }
+  });
+  saveStore();
+  renderAll();
+  showToast('Đã điền nhanh điểm chuẩn tối đa cho tất cả tiêu chí áp dụng của Giáo viên!', 'success');
+}
+
+/**
+ * Nút TTCM đồng ý theo điểm GV tự chấm (1 tiêu chí hoặc toàn bộ phiếu)
+ */
+function syncTTCMItemWithGV(teacherId, itemId) {
+  const rec = appState.records[teacherId];
+  if (!rec) return;
+  rec.scores[itemId].ttcm = rec.scores[itemId].gv;
+  saveStore();
+  renderAll();
+}
+
+function syncAllTTCMWithGV(teacherId) {
+  const rec = appState.records[teacherId];
+  if (!rec) return;
+  ALL_CRITERIA_ITEMS.forEach(item => {
+    rec.scores[item.id].ttcm = isItemApplicable(item, rec.isCN) ? rec.scores[item.id].gv : 0;
+  });
+  saveStore();
+  renderAll();
+  showToast('Tổ trưởng CM đã đồng ý toàn bộ điểm theo mức Giáo viên tự chấm!', 'success');
+}
+
+/**
+ * Nút Hiệu trưởng duyệt nhanh theo điểm TTCM đề xuất
+ */
+function syncAllHTWithTTCM(teacherId) {
+  const rec = appState.records[teacherId];
+  if (!rec) return;
+  ALL_CRITERIA_ITEMS.forEach(item => {
+    rec.scores[item.id].ht = isItemApplicable(item, rec.isCN) ? rec.scores[item.id].ttcm : 0;
+  });
+  saveStore();
+  renderAll();
+  showToast('Hiệu trưởng đã duyệt toàn bộ điểm khớp với đề xuất của Tổ trưởng CM!', 'success');
+}
+
+/**
+ * ============================================================================
+ * 6. RENDER GIAO DIỆN CHÍNH & CÁC PHÂN CẤP
+ * ============================================================================
+ */
+function renderTopControls() {
+  const pinBtn = document.getElementById('pin-gate-btn');
+  if (pinBtn) {
+    if (appState.pinRequired) {
+      pinBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500/25 text-amber-200 border border-amber-400/50 transition flex items-center gap-1';
+      pinBtn.innerHTML = '<span>🔐 PIN: BẬT</span>';
+    } else {
+      pinBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:text-white transition flex items-center gap-1';
+      pinBtn.innerHTML = '<span>🔓 PIN: TẮT</span>';
+    }
+  }
+  // Highlight vai trò
+  ['GV', 'TTCM', 'HT'].forEach(r => {
+    const btn = document.getElementById(`role-btn-${r}`);
+    if (r === appState.role) {
+      btn.className = 'role-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-500 text-white shadow-sm transition flex items-center gap-1.5';
+    } else {
+      btn.className = 'role-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-indigo-200 hover:text-white hover:bg-indigo-900/60 transition flex items-center gap-1.5';
+    }
+  });
+
+  // Render dropdown Tổ CM
+  const deptSelect = document.getElementById('select-dept');
+  deptSelect.innerHTML = DEPARTMENTS.map(d => {
+    const count = RAW_TEACHERS.filter(t => t.deptId === d.id).length;
+    return `<option value="${d.id}" class="bg-slate-900 text-white" ${d.id === appState.selectedDeptId ? 'selected' : ''}>${d.name} (${count} GV)</option>`;
+  }).join('');
+
+  // Render dropdown Giáo viên theo Tổ đã chọn
+  const teacherSelect = document.getElementById('select-teacher');
+  const deptTeachers = RAW_TEACHERS.filter(t => t.deptId === appState.selectedDeptId);
+  teacherSelect.innerHTML = deptTeachers.map(t => {
+    const rec = appState.records[t.id];
+    const cnTag = rec.isCN ? 'CN' : 'K.CN';
+    return `<option value="${t.id}" class="bg-slate-900 text-white" ${t.id === appState.selectedTeacherId ? 'selected' : ''}>${t.name} (${t.subject} • ${cnTag})</option>`;
+  }).join('');
+
+  // Subview switch cho TTCM và HT
+  const subSwitch = document.getElementById('subview-switch');
+  if (appState.role === 'GV') {
+    subSwitch.classList.add('hidden');
+  } else {
+    subSwitch.classList.remove('hidden');
+    const btnDash = document.getElementById('subview-btn-dashboard');
+    const btnSheet = document.getElementById('subview-btn-sheet');
+    if (appState.subView === 'dashboard') {
+      btnDash.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-white text-indigo-950 shadow-xs transition';
+      btnSheet.className = 'px-3 py-1 rounded-lg text-xs font-medium text-indigo-200 hover:text-white transition';
+    } else {
+      btnDash.className = 'px-3 py-1 rounded-lg text-xs font-medium text-indigo-200 hover:text-white transition';
+      btnSheet.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-white text-indigo-950 shadow-xs transition';
+    }
+  }
+}
+
+function renderAll() {
+  renderTopControls();
+  const root = document.getElementById('app-root');
+
+  if (appState.role === 'GV') {
+    root.innerHTML = renderPersonalSheetHTML(appState.selectedTeacherId);
+  } else if (appState.role === 'TTCM') {
+    if (appState.subView === 'dashboard') {
+      root.innerHTML = renderTTCMDashboardHTML(appState.selectedDeptId);
+    } else {
+      root.innerHTML = renderPersonalSheetHTML(appState.selectedTeacherId);
+    }
+  } else if (appState.role === 'HT') {
+    if (appState.subView === 'dashboard') {
+      root.innerHTML = renderHTDashboardHTML();
+    } else {
+      root.innerHTML = renderPersonalSheetHTML(appState.selectedTeacherId);
+    }
+  }
+}
+
+/**
+ * ============================================================================
+ * 7. GIAO DIỆN CẤP 2: BẢNG TỔNG HỢP TỔ CHUYÊN MÔN (TTCM)
+ * ============================================================================
+ */
+function renderTTCMDashboardHTML(deptId) {
+  const dept = DEPARTMENTS.find(d => d.id === deptId) || DEPARTMENTS[0];
+  const deptTeachers = RAW_TEACHERS.filter(t => t.deptId === dept.id);
+  const summaries = deptTeachers.map(t => calculateTeacherSummary(t.id));
+
+  // Thống kê nhanh của Tổ
+  const evaluatedList = summaries.filter(s => s.finalRank !== 'Không xếp loại');
+  const quotaHTXSNV = Math.floor(evaluatedList.length * appState.ceilingRate);
+  const currentHTXSNV_TTCM = summaries.filter(s => s.autoRanks.ttcm === 'Hoàn thành xuất sắc NV').length;
+  const currentHTXSNV_HT = summaries.filter(s => s.finalRank === 'Hoàn thành xuất sắc NV').length;
+  const isOverQuota = currentHTXSNV_TTCM > quotaHTXSNV;
+
+  return `
+    <div class="space-y-5">
+      <!-- Banner Cấp 2 -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-800">CẤP 2 • TỔ TRƯỞNG CHUYÊN MÔN</span>
+            <span class="text-xs text-slate-500">Trưởng tổ: <strong class="text-slate-800">${dept.head}</strong></span>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-1.5">BẢNG TỔNG HỢP ĐÁNH GIÁ — ${dept.name.toUpperCase()}</h2>
+          <p class="text-sm text-slate-600 mt-0.5">Đối chiếu điểm Giáo viên tự chấm, chấm điểm Tổ trưởng CM và kiểm soát chỉ tiêu Hoàn thành xuất sắc nhiệm vụ của Tổ.</p>
+        </div>
+
+        <!-- Thẻ chỉ tiêu HTXSNV của Tổ -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-center">
+            <div class="text-[11px] font-semibold uppercase text-slate-500">Tổng số GV / Xếp loại</div>
+            <div class="text-lg font-extrabold text-slate-900 mt-0.5">${summaries.length} <span class="text-sm font-medium text-slate-500">/ ${evaluatedList.length} XL</span></div>
+          </div>
+          <div class="${isOverQuota ? 'bg-rose-50 border-rose-300' : 'bg-emerald-50 border-emerald-200'} border rounded-xl px-4 py-2.5 text-center">
+            <div class="text-[11px] font-semibold uppercase ${isOverQuota ? 'text-rose-700' : 'text-emerald-700'}">Chỉ tiêu HTXSNV Tổ (${(appState.ceilingRate * 100).toFixed(0)}%)</div>
+            <div class="text-lg font-extrabold ${isOverQuota ? 'text-rose-700' : 'text-emerald-800'} mt-0.5">
+              ${currentHTXSNV_TTCM} / ${quotaHTXSNV} <span class="text-xs font-medium">suất tối đa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      ${isOverQuota ? `
+        <div class="bg-rose-50 border-l-4 border-rose-600 p-4 rounded-r-xl flex items-center gap-3 shadow-xs">
+          <span class="text-xl">⚠️</span>
+          <div class="text-sm text-rose-900">
+            <strong>Cảnh báo vượt trần HTXSNV của Tổ:</strong> Tổ hiện có <strong>${currentHTXSNV_TTCM}</strong> giáo viên đạt mức <em>Hoàn thành xuất sắc nhiệm vụ</em> theo điểm TTCM, vượt quá chỉ tiêu tối đa của Tổ là <strong>${quotaHTXSNV}</strong> suất (làm tròn xuống theo tỷ lệ ${(appState.ceilingRate * 100).toFixed(0)}% của ${evaluatedList.length} GV thuộc diện xếp loại).
+          </div>
+        </div>
+      ` : ''}
+
+      <!-- Bảng danh sách GV trong Tổ -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-800 text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-3 text-center w-12">STT</th>
+                <th class="py-3 px-3">Họ và tên Giáo viên</th>
+                <th class="py-3 px-3">Môn / Chức vụ</th>
+                <th class="py-3 px-3 text-center">Chủ nhiệm</th>
+                <th class="py-3 px-3 text-center">ĐTB Q.I–III<br><span class="text-[10px] font-normal text-slate-300">(Chuẩn 70đ)</span></th>
+                <th class="py-3 px-3 text-center">GV tự chấm<br><span class="text-[10px] font-normal text-slate-300">(100đ)</span></th>
+                <th class="py-3 px-3 text-center bg-indigo-900">TTCM đánh giá<br><span class="text-[10px] font-normal text-indigo-200">(100đ)</span></th>
+                <th class="py-3 px-3 text-center">Chênh lệch<br><span class="text-[10px] font-normal text-slate-300">(TTCM - GV)</span></th>
+                <th class="py-3 px-3 text-center">HT duyệt<br><span class="text-[10px] font-normal text-slate-300">(100đ)</span></th>
+                <th class="py-3 px-3">Xếp loại TTCM dự kiến</th>
+                <th class="py-3 px-3 text-center">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-sm">
+              ${summaries.map((s, idx) => {
+                const diff = round2(s.totals.ttcm - s.totals.gv);
+                const diffClass = diff > 0 ? 'text-emerald-600 font-bold' : (diff < 0 ? 'text-rose-600 font-bold' : 'text-slate-500');
+                const isExempt = s.finalRank === 'Không xếp loại';
+                return `
+                  <tr class="hover:bg-indigo-50/50 transition ${isExempt ? 'bg-slate-50/80 text-slate-500' : ''}">
+                    <td class="py-3 px-3 text-center font-semibold text-slate-500">${idx + 1}</td>
+                    <td class="py-3 px-3">
+                      <div class="font-bold text-slate-900">${s.teacher.name}</div>
+                      ${s.rec.specialStatus ? `<div class="text-[11px] text-amber-700 font-medium">${s.rec.specialStatus}</div>` : ''}
+                    </td>
+                    <td class="py-3 px-3">
+                      <div class="font-medium text-slate-800">${s.teacher.subject}</div>
+                      <div class="text-xs text-slate-500">${s.teacher.roleTitle}</div>
+                    </td>
+                    <td class="py-3 px-3 text-center">
+                      ${s.rec.isCN
+                        ? '<span class="px-2 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800">Có</span>'
+                        : '<span class="px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-600">Không</span>'}
+                    </td>
+                    <td class="py-3 px-3 text-center font-semibold">${isExempt ? '—' : s.rec.q1_3}</td>
+                    <td class="py-3 px-3 text-center font-bold text-slate-700">${isExempt ? '—' : s.totals.gv}</td>
+                    <td class="py-3 px-3 text-center font-extrabold text-indigo-800 bg-indigo-50/40">${isExempt ? '—' : s.totals.ttcm}</td>
+                    <td class="py-3 px-3 text-center ${diffClass}">${isExempt ? '—' : (diff > 0 ? '+' + diff : diff)}</td>
+                    <td class="py-3 px-3 text-center font-bold text-emerald-700">${isExempt ? '—' : s.totals.ht}</td>
+                    <td class="py-3 px-3">${getRankBadgeHTML(s.autoRanks.ttcm)}</td>
+                    <td class="py-3 px-3 text-center">
+                      <button onclick="openTeacherSheet('${s.teacher.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold shadow-xs transition">
+                        Chấm phiếu
+                      </button>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/**
+ * ============================================================================
+ * 8. GIAO DIỆN CẤP 3: BẢNG TỔNG HỢP TOÀN TRƯỜNG (HIỆU TRƯỞNG PHÊ DUYỆT)
+ * ============================================================================
+ */
+function renderHTDashboardHTML() {
+  const allSummaries = RAW_TEACHERS.map(t => calculateTeacherSummary(t.id));
+
+  // Thống kê từng tổ
+  const deptStats = DEPARTMENTS.map(dept => {
+    const list = allSummaries.filter(s => s.teacher.deptId === dept.id);
+    const evaluated = list.filter(s => s.finalRank !== 'Không xếp loại');
+    const maxHTXS = Math.floor(evaluated.length * appState.ceilingRate);
+    const actualHTXS = list.filter(s => s.finalRank === 'Hoàn thành xuất sắc NV').length;
+    const countHTT = list.filter(s => s.finalRank === 'Hoàn thành tốt NV').length;
+    const countHT = list.filter(s => s.finalRank === 'Hoàn thành NV').length;
+    const countKHT = list.filter(s => s.finalRank === 'Không hoàn thành NV').length;
+    const countKXL = list.filter(s => s.finalRank === 'Không xếp loại').length;
+    const overCeiling = actualHTXS > maxHTXS;
+
+    return {
+      dept,
+      total: list.length,
+      evaluatedCount: evaluated.length,
+      maxHTXS,
+      actualHTXS,
+      countHTT,
+      countHT,
+      countKHT,
+      countKXL,
+      overCeiling
+    };
+  });
+
+  const totalGV = allSummaries.length;
+  const totalEvaluated = deptStats.reduce((acc, d) => acc + d.evaluatedCount, 0);
+  const totalMaxHTXS = deptStats.reduce((acc, d) => acc + d.maxHTXS, 0);
+  const totalActualHTXS = deptStats.reduce((acc, d) => acc + d.actualHTXS, 0);
+  const totalHTT = deptStats.reduce((acc, d) => acc + d.countHTT, 0);
+  const anyDeptOver = deptStats.some(d => d.overCeiling);
+
+  return `
+    <div class="space-y-5">
+      <!-- Header Hiệu trưởng -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">CẤP 3 • HIỆU TRƯỞNG PHÊ DUYỆT</span>
+              <span class="text-xs font-semibold text-slate-600">Hiệu trưởng: <strong class="text-slate-900">Trần Nguyễn Khái Hưng</strong></span>
+            </div>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-1.5">TỔNG HỢP ĐÁNH GIÁ & KIỂM SOÁT TRẦN XẾP LOẠI TOÀN TRƯỜNG (08 TỔ — 63 GV)</h2>
+            <p class="text-sm text-slate-600 mt-0.5">Phê duyệt điểm cuối cùng, kiểm soát chỉ tiêu Hoàn thành xuất sắc nhiệm vụ theo từng Tổ chuyên môn và chốt đề xuất khen thưởng.</p>
+          </div>
+
+          <!-- Bộ chọn Tỷ lệ trần HTXSNV toàn trường -->
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-3.5 shrink-0">
+            <label class="block text-xs font-bold uppercase tracking-wider text-indigo-900 mb-1.5">
+              Tỷ lệ trần HTXSNV toàn trường (NĐ 233/2026/NĐ-CP):
+            </label>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setCeilingRate(0.20)" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${appState.ceilingRate === 0.20 ? 'bg-indigo-700 text-white shadow-xs' : 'bg-white text-indigo-900 border border-indigo-200 hover:bg-indigo-100'}">
+                20% (Mức chuẩn)
+              </button>
+              <button onclick="setCeilingRate(0.25)" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${appState.ceilingRate === 0.25 ? 'bg-indigo-700 text-white shadow-xs' : 'bg-white text-indigo-900 border border-indigo-200 hover:bg-indigo-100'}">
+                25% (Trường đạt HTXSNV)
+              </button>
+            </div>
+            <div class="text-[11px] text-indigo-700 mt-1.5">
+              Công thức chỉ tiêu từng tổ: <code class="bg-white px-1.5 py-0.5 rounded border border-indigo-200 font-semibold">Math.floor(Số GV xếp loại × ${(appState.ceilingRate * 100).toFixed(0)}%)</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Thẻ KPI Toàn trường -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5 pt-4 border-t border-slate-100">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <div class="text-xs font-semibold text-slate-500">Tổng số viên chức / Xếp loại</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1">${totalGV} <span class="text-sm font-semibold text-indigo-700">/ ${totalEvaluated} xếp loại</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">03 GV nghỉ hậu sản không xếp loại</div>
+          </div>
+          <div class="${totalActualHTXS > totalMaxHTXS || anyDeptOver ? 'bg-rose-50 border-rose-300' : 'bg-emerald-50 border-emerald-200'} border rounded-xl p-3.5">
+            <div class="text-xs font-semibold ${totalActualHTXS > totalMaxHTXS || anyDeptOver ? 'text-rose-700' : 'text-emerald-700'}">Hoàn thành xuất sắc NV</div>
+            <div class="text-2xl font-extrabold ${totalActualHTXS > totalMaxHTXS || anyDeptOver ? 'text-rose-700' : 'text-emerald-800'} mt-1">${totalActualHTXS} <span class="text-sm font-semibold">/ ${totalMaxHTXS} chỉ tiêu</span></div>
+            <div class="text-[11px] ${totalActualHTXS > totalMaxHTXS || anyDeptOver ? 'text-rose-600 font-semibold' : 'text-emerald-700'} mt-0.5">
+              ${anyDeptOver ? '⚠️ Có tổ đang vượt trần chỉ tiêu!' : '✓ Đảm bảo đúng trần tỷ lệ quy định'}
+            </div>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5">
+            <div class="text-xs font-semibold text-blue-700">Hoàn thành tốt nhiệm vụ</div>
+            <div class="text-2xl font-extrabold text-blue-900 mt-1">${totalHTT} <span class="text-sm font-semibold">giáo viên</span></div>
+            <div class="text-[11px] text-blue-700 mt-0.5">Chiếm ${((totalHTT / (totalEvaluated || 1)) * 100).toFixed(1)}% số GV xếp loại</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+            <div class="text-xs font-semibold text-amber-800">HTNV / Không HTNV / KXL</div>
+            <div class="text-2xl font-extrabold text-amber-900 mt-1">
+              ${deptStats.reduce((a, b) => a + b.countHT, 0)} / ${deptStats.reduce((a, b) => a + b.countKHT, 0)} / ${deptStats.reduce((a, b) => a + b.countKXL, 0)}
+            </div>
+            <div class="text-[11px] text-amber-700 mt-0.5">Theo dõi điều kiện loại trừ Đ.12.4</div>
+          </div>
+        </div>
+      </div>
+
+      ${anyDeptOver ? `
+        <div class="bg-rose-600 text-white p-4 rounded-2xl shadow-md flex items-center gap-3">
+          <span class="text-2xl">🚨</span>
+          <div class="text-sm">
+            <strong>CẢNH BÁO KIỂM SOÁT TRẦN HTXSNV:</strong> Một hoặc nhiều Tổ chuyên môn đang có số lượng giáo viên xếp loại <em>Hoàn thành xuất sắc nhiệm vụ</em> vượt quá chỉ tiêu tối đa được phân bổ. Hiệu trưởng vui lòng kiểm tra các dòng tô đỏ bên dưới để điều chỉnh điểm duyệt hoặc mức xếp loại chính thức.
+          </div>
+        </div>
+      ` : ''}
+
+      <!-- Bảng 1: Tổng hợp theo 08 Tổ chuyên môn -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+          <h3 class="text-sm font-bold uppercase tracking-wider">1. Bảng phân bổ & kiểm soát chỉ tiêu theo 08 Tổ chuyên môn</h3>
+          <span class="text-xs text-slate-300">Nhấn vào tên Tổ để lọc danh sách giáo viên bên dưới</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs uppercase border-b border-slate-200">
+                <th class="py-3 px-3 text-center">STT</th>
+                <th class="py-3 px-3">Tổ chuyên môn</th>
+                <th class="py-3 px-3">Tổ trưởng CM</th>
+                <th class="py-3 px-3 text-center">Tổng GV</th>
+                <th class="py-3 px-3 text-center">GV xếp loại</th>
+                <th class="py-3 px-3 text-center bg-indigo-50 text-indigo-900">Trần HTXSNV<br><span class="text-[10px] font-normal">(${(appState.ceilingRate * 100).toFixed(0)}% làm tròn xuống)</span></th>
+                <th class="py-3 px-3 text-center">HTXSNV thực tế</th>
+                <th class="py-3 px-3 text-center">HTTNV</th>
+                <th class="py-3 px-3 text-center">HTNV</th>
+                <th class="py-3 px-3 text-center">KHTNV</th>
+                <th class="py-3 px-3 text-center">K.Xếp loại</th>
+                <th class="py-3 px-3 text-center">Trạng thái trần</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              ${deptStats.map((d, i) => `
+                <tr class="${d.overCeiling ? 'bg-rose-50/90' : 'hover:bg-slate-50'} transition cursor-pointer" onclick="handleDeptChange('${d.dept.id}')">
+                  <td class="py-3 px-3 text-center font-semibold text-slate-500">${i + 1}</td>
+                  <td class="py-3 px-3 font-bold text-indigo-900 hover:underline">${d.dept.name}</td>
+                  <td class="py-3 px-3 text-slate-700">${d.dept.head}</td>
+                  <td class="py-3 px-3 text-center font-semibold">${d.total}</td>
+                  <td class="py-3 px-3 text-center font-bold text-slate-800">${d.evaluatedCount}</td>
+                  <td class="py-3 px-3 text-center font-extrabold text-indigo-800 bg-indigo-50/60">${d.maxHTXS}</td>
+                  <td class="py-3 px-3 text-center font-extrabold ${d.overCeiling ? 'text-rose-700 text-base' : 'text-emerald-700'}">${d.actualHTXS}</td>
+                  <td class="py-3 px-3 text-center font-semibold text-blue-700">${d.countHTT}</td>
+                  <td class="py-3 px-3 text-center font-semibold text-amber-700">${d.countHT}</td>
+                  <td class="py-3 px-3 text-center font-semibold text-rose-700">${d.countKHT}</td>
+                  <td class="py-3 px-3 text-center text-slate-500">${d.countKXL}</td>
+                  <td class="py-3 px-3 text-center">
+                    ${d.overCeiling
+                      ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-600 text-white">⚠️ Vượt trần (+${d.actualHTXS - d.maxHTXS})</span>`
+                      : `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">✓ Đạt chuẩn (${d.actualHTXS}/${d.maxHTXS})</span>`
+                    }
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bảng 2: Chi tiết giáo viên của Tổ đang chọn để Hiệu trưởng duyệt nhanh -->
+      ${renderHTTeacherListForDept(appState.selectedDeptId)}
+    </div>
+  `;
+}
+
+function renderHTTeacherListForDept(deptId) {
+  const dept = DEPARTMENTS.find(d => d.id === deptId) || DEPARTMENTS[0];
+  const deptTeachers = RAW_TEACHERS.filter(t => t.deptId === dept.id);
+  const summaries = deptTeachers.map(t => calculateTeacherSummary(t.id));
+
+  return `
+    <div class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+      <div class="px-5 py-3.5 bg-indigo-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider">2. Danh sách phê duyệt chi tiết — ${dept.name}</h3>
+          <p class="text-xs text-indigo-200">Hiệu trưởng có thể chốt nhanh xếp loại chính thức, khen thưởng hoặc mở từng phiếu để điều chỉnh điểm.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-indigo-200">Đổi tổ nhanh:</span>
+          <select onchange="handleDeptChange(this.value)" class="bg-indigo-900 border border-indigo-600 text-white text-xs font-semibold rounded-lg px-2.5 py-1.5">
+            ${DEPARTMENTS.map(d => `<option value="${d.id}" ${d.id === dept.id ? 'selected' : ''}>${d.name}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 text-xs uppercase border-b border-slate-200">
+              <th class="py-3 px-3 text-center w-10">STT</th>
+              <th class="py-3 px-3">Giáo viên</th>
+              <th class="py-3 px-3 text-center">GV chấm</th>
+              <th class="py-3 px-3 text-center">TTCM chấm</th>
+              <th class="py-3 px-3 text-center bg-emerald-50 text-emerald-900">HT duyệt</th>
+              <th class="py-3 px-3 text-center">Loại trừ Đ.12.4</th>
+              <th class="py-3 px-3">Chốt xếp loại chính thức</th>
+              <th class="py-3 px-3">Đề xuất khen thưởng</th>
+              <th class="py-3 px-3 text-center">Phiếu</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            ${summaries.map((s, idx) => {
+              const isExempt = s.rec.specialStatus && s.rec.specialStatus.toLowerCase().includes('không xếp loại');
+              return `
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="py-3 px-3 text-center font-semibold text-slate-500">${idx + 1}</td>
+                  <td class="py-3 px-3">
+                    <div class="font-bold text-slate-900">${s.teacher.name}</div>
+                    <div class="text-xs text-slate-500">${s.teacher.subject} • ${s.rec.isCN ? 'Chủ nhiệm' : 'Không CN'}</div>
+                  </td>
+                  <td class="py-3 px-3 text-center font-semibold text-slate-600">${isExempt ? '—' : s.totals.gv}</td>
+                  <td class="py-3 px-3 text-center font-bold text-indigo-800">${isExempt ? '—' : s.totals.ttcm}</td>
+                  <td class="py-3 px-3 text-center font-extrabold text-emerald-800 bg-emerald-50/50">${isExempt ? '—' : s.totals.ht}</td>
+                  <td class="py-3 px-3 text-center">
+                    <input type="checkbox" ${s.rec.article12_4Violation ? 'checked' : ''}
+                      onchange="updateTeacherMeta('${s.teacher.id}', 'article12_4Violation', this.checked)"
+                      class="w-4 h-4 accent-rose-600 cursor-pointer" title="Khoản 4 Điều 12 NĐ 233/2026/NĐ-CP: Bắt buộc Không hoàn thành NV">
+                  </td>
+                  <td class="py-3 px-3">
+                    <select onchange="updateTeacherMeta('${s.teacher.id}', 'officialRankOverride', this.value)"
+                      class="w-full max-w-[210px] text-xs font-semibold rounded-lg border border-slate-300 px-2 py-1.5 bg-white">
+                      <option value="AUTO" ${s.rec.officialRankOverride === 'AUTO' ? 'selected' : ''}>Tự động (${s.autoRanks.ht})</option>
+                      <option value="HTXSNV" ${s.rec.officialRankOverride === 'HTXSNV' ? 'selected' : ''}>★ Hoàn thành xuất sắc NV</option>
+                      <option value="HTTNV" ${s.rec.officialRankOverride === 'HTTNV' ? 'selected' : ''}>Hoàn thành tốt NV</option>
+                      <option value="HTNV" ${s.rec.officialRankOverride === 'HTNV' ? 'selected' : ''}>Hoàn thành NV</option>
+                      <option value="KHTNV" ${s.rec.officialRankOverride === 'KHTNV' ? 'selected' : ''}>✕ Không hoàn thành NV</option>
+                      <option value="KXL" ${s.rec.officialRankOverride === 'KXL' ? 'selected' : ''}>Không xếp loại</option>
+                    </select>
+                  </td>
+                  <td class="py-3 px-3">
+                    <input type="text" value="${escapeHtml(s.rec.rewardProposal || '')}"
+                      onchange="updateTeacherMeta('${s.teacher.id}', 'rewardProposal', this.value)"
+                      placeholder="VD: CSTĐ cơ sở / LĐTT..."
+                      class="w-full min-w-[140px] text-xs rounded-lg border border-slate-300 px-2.5 py-1.5 focus:border-indigo-500 focus:outline-none">
+                  </td>
+                  <td class="py-3 px-3 text-center">
+                    <button onclick="openTeacherSheet('${s.teacher.id}')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                      Mở phiếu
+                    </button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/**
+ * ============================================================================
+ * 9. GIAO DIỆN PHIẾU ĐÁNH GIÁ CÁ NHÂN CHI TIẾT (DÙNG CHUNG CHO CẢ 3 CẤP)
+ * ============================================================================
+ */
+function renderPersonalSheetHTML(teacherId) {
+  const summary = calculateTeacherSummary(teacherId);
+  const { teacher, rec, totals, part1, part2, group1, group2, group3, autoRanks, finalRank, diffQ13_gv, diffQ13_ttcm, diffQ13_ht } = summary;
+  const dept = DEPARTMENTS.find(d => d.id === teacher.deptId);
+  const role = appState.role;
+  const isExempt = rec.specialStatus && rec.specialStatus.toLowerCase().includes('không xếp loại');
+
+  // Cảnh báo lệch > 2đ so với ĐTB Quý I-III (Nhóm 1: 70đ)
+  const activeDiff = role === 'GV' ? diffQ13_gv : (role === 'TTCM' ? diffQ13_ttcm : diffQ13_ht);
+  const isGroup1Deviated = !isExempt && Math.abs(activeDiff) > 2;
+
+  return `
+    <div class="print-container space-y-5">
+      <!-- TIÊU NGỮ HÀNH CHÍNH KHI IN -->
+      <div class="hidden print-only mb-4">
+        <div class="flex justify-between items-start text-xs">
+          <div class="text-center">
+            <div class="font-bold uppercase">SỞ GIÁO DỤC VÀ ĐÀO TẠO AN GIANG</div>
+            <div class="font-extrabold uppercase underline">TRƯỜNG THPT VÕ THÀNH TRINH</div>
+          </div>
+          <div class="text-center">
+            <div class="font-bold uppercase">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+            <div class="font-bold underline">Độc lập - Tự do - Hạnh phúc</div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <h1 class="text-base font-extrabold uppercase">PHIẾU ĐÁNH GIÁ, XẾP LOẠI CHẤT LƯỢNG VIÊN CHỨC CUỐI NĂM HỌC 2026–2027</h1>
+          <div class="text-xs italic mt-0.5">(Căn cứ Nghị định số 233/2026/NĐ-CP và Kế hoạch số 601/KH-UBND ngày 15/10/2026 của UBND tỉnh An Giang)</div>
+        </div>
+      </div>
+
+      <!-- THANH HÀNH ĐỘNG NHANH THEO VAI TRÒ -->
+      <div class="no-print bg-white rounded-2xl shadow-xs border border-slate-200 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          ${role === 'GV' ? `
+            <span class="px-3 py-1 rounded-xl text-xs font-bold bg-blue-100 text-blue-900">CẤP 1: GIÁO VIÊN TỰ ĐÁNH GIÁ</span>
+            <span class="text-xs text-slate-600">Đang mở quyền chỉnh sửa cột <strong>GV tự chấm</strong>, Link/Minh chứng và Giải trình.</span>
+          ` : ''}
+          ${role === 'TTCM' ? `
+            <button onclick="setSubView('dashboard')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">← Về bảng Tổ</button>
+            <span class="px-3 py-1 rounded-xl text-xs font-bold bg-indigo-100 text-indigo-900">CẤP 2: TỔ TRƯỞNG CM ĐÁNH GIÁ</span>
+          ` : ''}
+          ${role === 'HT' ? `
+            <button onclick="setSubView('dashboard')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">← Về tổng hợp Trường</button>
+            <span class="px-3 py-1 rounded-xl text-xs font-bold bg-amber-100 text-amber-900">CẤP 3: HIỆU TRƯỞNG PHÊ DUYỆT</span>
+          ` : ''}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          ${role === 'GV' ? `
+            <button onclick="fillMaxScoresForGV('${teacher.id}')" class="px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+              <span>⚡ Điền nhanh điểm chuẩn tối đa</span>
+            </button>
+          ` : ''}
+          ${role === 'TTCM' ? `
+            <button onclick="syncAllTTCMWithGV('${teacher.id}')" class="px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+              <span>✓ Đồng ý toàn bộ theo điểm GV tự chấm</span>
+            </button>
+          ` : ''}
+          ${role === 'HT' ? `
+            <button onclick="syncAllHTWithTTCM('${teacher.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+              <span>✓ Duyệt toàn bộ theo điểm TTCM</span>
+            </button>
+          ` : ''}
+        </div>
+      </div>
+
+      <!-- THÔNG TIN HÀNH CHÍNH CỦA GIÁO VIÊN -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+            <div class="text-[11px] font-semibold uppercase text-slate-500">Họ và tên Giáo viên</div>
+            <div class="text-base font-extrabold text-slate-900 mt-0.5">${teacher.name}</div>
+            <div class="text-xs text-indigo-700 font-semibold mt-0.5">${teacher.roleTitle} • ${dept.name}</div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+            <div class="text-[11px] font-semibold uppercase text-slate-500">Môn dạy & Phân công HKI</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">Môn: ${teacher.subject}</div>
+            <div class="text-xs text-slate-600 mt-0.5 line-clamp-2" title="${escapeHtml(rec.assignmentH1)}">${rec.assignmentH1}</div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+            <div class="text-[11px] font-semibold uppercase text-slate-500">Kiêm nhiệm Chủ nhiệm lớp</div>
+            <div class="mt-1 flex items-center gap-2">
+              <select onchange="updateTeacherMeta('${teacher.id}', 'isCN', this.value === 'true')"
+                class="text-xs font-bold rounded-lg px-2.5 py-1.5 border ${rec.isCN ? 'bg-indigo-100 text-indigo-900 border-indigo-300' : 'bg-slate-200 text-slate-800 border-slate-300'}">
+                <option value="true" ${rec.isCN ? 'selected' : ''}>CÓ kiêm nhiệm Chủ nhiệm</option>
+                <option value="false" ${!rec.isCN ? 'selected' : ''}>KHÔNG kiêm nhiệm Chủ nhiệm</option>
+              </select>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-1">
+              ${rec.isCN ? 'Kích hoạt mục 4.4b & 5.2b (Khóa 4.4a & 5.2a)' : 'Kích hoạt mục 4.4a & 5.2a (Khóa 4.4b & 5.2b)'}
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+            <div class="text-[11px] font-semibold uppercase text-slate-500">ĐTB Nhóm 1 (Quý I–III: Chuẩn 70đ)</div>
+            <div class="flex items-center gap-2 mt-1">
+              <input type="number" step="0.5" min="0" max="70" value="${rec.q1_3}"
+                ${role === 'HT' || role === 'TTCM' ? '' : 'readonly'}
+                onchange="updateTeacherMeta('${teacher.id}', 'q1_3', parseFloat(this.value) || 0)"
+                class="w-20 text-base font-extrabold text-indigo-900 bg-white border border-slate-300 rounded-lg px-2 py-0.5 text-center">
+              <span class="text-xs font-semibold text-slate-500">/ 70 điểm</span>
+            </div>
+            <div class="text-[11px] mt-1 ${isGroup1Deviated ? 'text-rose-600 font-bold' : 'text-emerald-700 font-medium'}">
+              ${isExempt ? 'Đối tượng miễn xếp loại' : (isGroup1Deviated ? `⚠️ Lệch ${activeDiff > 0 ? '+' + activeDiff : activeDiff}đ (>2đ)` : `✓ Ổn định (Lệch ${activeDiff > 0 ? '+' + activeDiff : activeDiff}đ)`)}
+            </div>
+          </div>
+        </div>
+
+        ${rec.specialStatus ? `
+          <div class="mt-3 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-semibold flex items-center justify-between">
+            <span>ℹ️ Trạng thái đặc biệt: <strong>${rec.specialStatus}</strong></span>
+            ${role === 'HT' ? `
+              <button onclick="updateTeacherMeta('${teacher.id}', 'specialStatus', '')" class="no-print text-xs underline text-amber-800 hover:text-amber-950">Gỡ trạng thái miễn xếp loại</button>
+            ` : ''}
+          </div>
+        ` : ''}
+      </div>
+
+      <!-- BẢNG CHẤM ĐIỂM CHI TIẾT TOÀN BỘ TIÊU CHÍ -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-2.5 text-center w-14">Mã</th>
+                <th class="py-3 px-3 min-w-[280px]">Nội dung tiêu chí đánh giá & Mức trừ điểm</th>
+                <th class="py-3 px-2 text-center w-16">Điểm<br>chuẩn</th>
+                <th class="py-3 px-2 text-center w-24 ${role === 'GV' ? 'bg-blue-800' : ''}">GV tự<br>chấm</th>
+                <th class="py-3 px-2 text-center w-28 ${role === 'TTCM' ? 'bg-indigo-800' : ''}">TTCM<br>đánh giá</th>
+                <th class="py-3 px-2 text-center w-24 ${role === 'HT' ? 'bg-emerald-800' : ''}">Hiệu trưởng<br>duyệt</th>
+                <th class="py-3 px-3 min-w-[180px]">Link / Minh chứng thực hiện</th>
+                <th class="py-3 px-3 min-w-[180px]">Ghi chú giải trình / Lý do điều chỉnh</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              ${CRITERIA_STRUCTURE.map(part => {
+                const pSum = part.partId === 'P1' ? part1 : part2;
+                return `
+                  <!-- Tiêu đề Phần I / Phần II -->
+                  <tr class="bg-indigo-950 text-white font-bold">
+                    <td colspan="2" class="py-2.5 px-3 text-xs sm:text-sm uppercase tracking-wide">${part.partTitle}</td>
+                    <td class="py-2.5 px-2 text-center font-extrabold text-amber-300">${part.partMax}</td>
+                    <td class="py-2.5 px-2 text-center font-extrabold">${pSum.gv}</td>
+                    <td class="py-2.5 px-2 text-center font-extrabold">${pSum.ttcm}</td>
+                    <td class="py-2.5 px-2 text-center font-extrabold text-emerald-300">${pSum.ht}</td>
+                    <td colspan="2" class="py-2.5 px-3 text-xs font-normal text-indigo-200">Tổng hợp điểm ${part.partId === 'P1' ? 'Phần I' : 'Phần II'}</td>
+                  </tr>
+
+                  ${part.groups.map(group => `
+                    <!-- Tiêu đề Mục / Nhóm -->
+                    <tr class="bg-slate-100 font-bold text-slate-800">
+                      <td colspan="2" class="py-2 px-3 text-xs sm:text-sm">${group.groupTitle}</td>
+                      <td class="py-2 px-2 text-center font-bold text-slate-700">${group.groupMax}</td>
+                      <td colspan="5" class="py-2 px-3"></td>
+                    </tr>
+
+                    ${group.items.map(item => {
+                      const active = isItemApplicable(item, rec.isCN);
+                      const sc = rec.scores[item.id] || { gv: 0, ttcm: 0, ht: 0, evidence: '', note: '' };
+                      const gvEdit = active && !isExempt && role === 'GV';
+                      const ttcmEdit = active && !isExempt && role === 'TTCM';
+                      const htEdit = active && !isExempt && role === 'HT';
+
+                      const branchBadge = item.branch === 'CN'
+                        ? `<span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-800 mr-1">Nhánh CÓ CN</span>`
+                        : (item.branch === 'NON_CN'
+                          ? `<span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-teal-100 text-teal-800 mr-1">Nhánh KHÔNG CN</span>`
+                          : '');
+
+                      return `
+                        <tr class="${!active ? 'bg-slate-100/90 text-slate-400 bg-locked' : 'hover:bg-blue-50/30'} transition align-top">
+                          <td class="py-2.5 px-2 text-center font-bold ${active ? 'text-slate-800' : 'text-slate-400'}">${item.code}</td>
+                          <td class="py-2.5 px-3">
+                            <div class="leading-relaxed ${active ? 'text-slate-900' : 'text-slate-400 line-through'}">
+                              ${branchBadge}${item.title}
+                            </div>
+                            <div class="text-[11px] mt-1 ${active ? 'text-rose-700 font-medium' : 'text-slate-400'}">
+                              • Quy định trừ điểm: ${item.deduction}
+                            </div>
+                            ${!active ? `<div class="text-[11px] font-bold text-slate-500 mt-0.5">🔒 Đã khóa (Tính tối đa 0đ theo trạng thái Kiêm nhiệm Chủ nhiệm = ${rec.isCN ? 'Có' : 'Không'})</div>` : ''}
+                          </td>
+                          <td class="py-2.5 px-2 text-center font-extrabold ${active ? 'text-slate-800' : 'text-slate-400'}">
+                            ${active ? item.max : '0'}
+                          </td>
+
+                          <!-- Cột GV tự chấm -->
+                          <td class="py-2.5 px-2 text-center ${role === 'GV' && active ? 'bg-blue-50/70' : ''}">
+                            ${gvEdit ? `
+                              <input type="number" step="0.5" min="0" max="${item.max}" value="${sc.gv}"
+                                onchange="updateScore('${teacher.id}', '${item.id}', 'gv', this.value)"
+                                class="w-16 text-center font-bold text-blue-900 bg-white border border-blue-400 rounded-lg py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            ` : `
+                              <span class="font-bold ${active ? 'text-slate-800' : 'text-slate-400'}">${active ? sc.gv : '0'}</span>
+                            `}
+                          </td>
+
+                          <!-- Cột TTCM đánh giá -->
+                          <td class="py-2.5 px-2 text-center ${role === 'TTCM' && active ? 'bg-indigo-50/70' : ''}">
+                            ${ttcmEdit ? `
+                              <div class="flex flex-col items-center gap-1">
+                                <input type="number" step="0.5" min="0" max="${item.max}" value="${sc.ttcm}"
+                                  onchange="updateScore('${teacher.id}', '${item.id}', 'ttcm', this.value)"
+                                  class="w-16 text-center font-bold text-indigo-900 bg-white border border-indigo-400 rounded-lg py-1 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                ${sc.ttcm !== sc.gv ? `
+                                  <button onclick="syncTTCMItemWithGV('${teacher.id}', '${item.id}')" class="no-print text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-semibold" title="Đồng ý theo điểm GV (${sc.gv}đ)">
+                                    = GV (${sc.gv})
+                                  </button>
+                                ` : ''}
+                              </div>
+                            ` : `
+                              <span class="font-bold ${active ? 'text-indigo-900' : 'text-slate-400'}">${active ? sc.ttcm : '0'}</span>
+                            `}
+                          </td>
+
+                          <!-- Cột Hiệu trưởng duyệt -->
+                          <td class="py-2.5 px-2 text-center ${role === 'HT' && active ? 'bg-emerald-50/70' : ''}">
+                            ${htEdit ? `
+                              <input type="number" step="0.5" min="0" max="${item.max}" value="${sc.ht}"
+                                onchange="updateScore('${teacher.id}', '${item.id}', 'ht', this.value)"
+                                class="w-16 text-center font-extrabold text-emerald-900 bg-white border border-emerald-500 rounded-lg py-1 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            ` : `
+                              <span class="font-extrabold ${active ? 'text-emerald-800' : 'text-slate-400'}">${active ? sc.ht : '0'}</span>
+                            `}
+                          </td>
+
+                          <!-- Cột Link / Minh chứng -->
+                          <td class="py-2.5 px-2">
+                            <textarea rows="2" ${active && !isExempt ? '' : 'disabled'}
+                              onchange="updateField('${teacher.id}', '${item.id}', 'evidence', this.value)"
+                              placeholder="Link OneNote, Sổ điểm, QĐ..."
+                              class="w-full text-xs rounded-lg border ${active ? 'border-slate-200 bg-white text-slate-700 focus:border-indigo-500' : 'border-transparent bg-transparent text-slate-400'} p-1.5 focus:outline-none">${escapeHtml(sc.evidence || '')}</textarea>
+                          </td>
+
+                          <!-- Cột Ghi chú giải trình -->
+                          <td class="py-2.5 px-2">
+                            <textarea rows="2" ${active && !isExempt ? '' : 'disabled'}
+                              onchange="updateField('${teacher.id}', '${item.id}', 'note', this.value)"
+                              placeholder="Giải trình hoặc lý do điều chỉnh..."
+                              class="w-full text-xs rounded-lg border ${active ? 'border-slate-200 bg-white text-slate-700 focus:border-indigo-500' : 'border-transparent bg-transparent text-slate-400'} p-1.5 focus:outline-none">${escapeHtml(sc.note || '')}</textarea>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  `).join('')}
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BẢNG ĐỐI CHIẾU & XẾP LOẠI TỰ ĐỘNG CUỐI PHIẾU -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+        <div class="px-5 py-3 bg-slate-900 text-white font-bold text-xs sm:text-sm uppercase tracking-wider">
+          TỔNG HỢP ĐỐI CHIẾU CÁC NHÓM TIÊU CHÍ & KẾT QUẢ XẾP LOẠI CHẤT LƯỢNG
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs uppercase border-b border-slate-200">
+                <th class="py-2.5 px-3">Nội dung tổng hợp & Đối chiếu</th>
+                <th class="py-2.5 px-2 text-center w-20">Điểm chuẩn</th>
+                <th class="py-2.5 px-2 text-center w-28">GV tự chấm</th>
+                <th class="py-2.5 px-2 text-center w-28">TTCM đánh giá</th>
+                <th class="py-2.5 px-2 text-center w-28">Hiệu trưởng duyệt</th>
+                <th class="py-2.5 px-3">Ghi chú kiểm soát tự động</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-800">
+                  Nhóm 1: Tiêu chí thường xuyên & kỷ luật chuyên môn <span class="text-xs font-normal text-slate-500">(Phần I + Nhóm II.A + Nhóm II.C)</span>
+                </td>
+                <td class="py-2.5 px-2 text-center font-bold">70</td>
+                <td class="py-2.5 px-2 text-center font-bold">${group1.gv}</td>
+                <td class="py-2.5 px-2 text-center font-bold text-indigo-800">${group1.ttcm}</td>
+                <td class="py-2.5 px-2 text-center font-bold text-emerald-800">${group1.ht}</td>
+                <td class="py-2.5 px-3 text-xs">
+                  ĐTB Quý I–III: <strong>${rec.q1_3}đ</strong>.
+                  ${Math.abs(diffQ13_ht) > 2 && !isExempt
+                    ? `<span class="text-rose-600 font-bold ml-1">⚠️ Lệch &gt;2đ so với ĐTB Quý I–III (${diffQ13_ht > 0 ? '+' + diffQ13_ht : diffQ13_ht}đ)</span>`
+                    : `<span class="text-emerald-700 font-medium ml-1">✓ Chênh lệch trong ngưỡng cho phép (≤2đ)</span>`
+                  }
+                </td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-800">
+                  Nhóm 2: Sản phẩm chuyên môn định kỳ <span class="text-xs font-normal text-slate-500">(Tiêu chí 5.2a/5.2b + 5.3)</span>
+                </td>
+                <td class="py-2.5 px-2 text-center font-bold">14</td>
+                <td class="py-2.5 px-2 text-center font-bold">${group2.gv}</td>
+                <td class="py-2.5 px-2 text-center font-bold text-indigo-800">${group2.ttcm}</td>
+                <td class="py-2.5 px-2 text-center font-bold text-emerald-800">${group2.ht}</td>
+                <td class="py-2.5 px-3 text-xs text-slate-500">Hiệu quả nâng cao chất lượng & Chuyển đổi số, học liệu AI</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-800">
+                  Nhóm 3: Kết quả chất lượng cuối năm & thành tích <span class="text-xs font-normal text-slate-500">(Tiêu chí 5.1 + 5.4 + 5.5)</span>
+                </td>
+                <td class="py-2.5 px-2 text-center font-bold">16</td>
+                <td class="py-2.5 px-2 text-center font-bold">${group3.gv}</td>
+                <td class="py-2.5 px-2 text-center font-bold text-indigo-800">${group3.ttcm}</td>
+                <td class="py-2.5 px-2 text-center font-bold text-emerald-800">${group3.ht}</td>
+                <td class="py-2.5 px-3 text-xs text-slate-500">Chất lượng đại trà cuối năm, SKKN/Hội thi & Bồi dưỡng mũi nhọn</td>
+              </tr>
+              <tr class="bg-indigo-50/80 font-extrabold text-sm">
+                <td class="py-3 px-3 text-indigo-950 uppercase">TỔNG ĐIỂM ĐÁNH GIÁ CHÍNH THỨC (PHẦN I + PHẦN II)</td>
+                <td class="py-3 px-2 text-center text-indigo-950">100</td>
+                <td class="py-3 px-2 text-center text-blue-900 text-base">${isExempt ? '—' : totals.gv}</td>
+                <td class="py-3 px-2 text-center text-indigo-900 text-base">${isExempt ? '—' : totals.ttcm}</td>
+                <td class="py-3 px-2 text-center text-emerald-800 text-base">${isExempt ? '—' : totals.ht}</td>
+                <td class="py-3 px-3 text-xs font-medium text-slate-600">Thang chuẩn 100 điểm (NĐ 233/2026/NĐ-CP)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-bold text-slate-800">MỨC XẾP LOẠI DỰ KIẾN THEO ĐIỂM TỪNG CẤP</td>
+                <td class="py-3 px-2 text-center text-xs text-slate-400">Tự động</td>
+                <td class="py-3 px-2 text-center">${getRankBadgeHTML(autoRanks.gv)}</td>
+                <td class="py-3 px-2 text-center">${getRankBadgeHTML(autoRanks.ttcm)}</td>
+                <td class="py-3 px-2 text-center">${getRankBadgeHTML(autoRanks.ht)}</td>
+                <td class="py-3 px-3 text-xs text-slate-500">≥90: HTXSNV | ≥70: HTTNV | ≥50: HTNV | &lt;50 hoặc Đ.12.4: KHTNV</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PHẦN KẾT LUẬN CỦA TỔ TRƯỞNG CM & PHÊ DUYỆT CỦA HIỆU TRƯỞNG -->
+        <div class="p-5 border-t border-slate-200 grid grid-cols-1 lg:grid-cols-2 gap-5 bg-slate-50/70">
+          <!-- Khối Tổ trưởng CM -->
+          <div class="bg-white rounded-xl p-4 border border-slate-200">
+            <h4 class="text-xs font-extrabold uppercase text-indigo-900 mb-2">Ý kiến nhận xét, đề xuất của Tổ trưởng chuyên môn (${dept.head})</h4>
+            <textarea rows="3" ${role === 'TTCM' || role === 'HT' ? '' : 'readonly'}
+              onchange="updateTeacherMeta('${teacher.id}', 'ttcmGeneralNote', this.value)"
+              placeholder="Nhập nhận xét tổng quát của Tổ trưởng chuyên môn..."
+              class="w-full text-xs sm:text-sm rounded-lg border border-slate-300 p-2.5 focus:border-indigo-500 focus:outline-none">${escapeHtml(rec.ttcmGeneralNote || '')}</textarea>
+          </div>
+
+          <!-- Khối Hiệu trưởng phê duyệt -->
+          <div class="bg-white rounded-xl p-4 border border-amber-300/80">
+            <h4 class="text-xs font-extrabold uppercase text-amber-900 mb-2">Quyết định phê duyệt của Hiệu trưởng (Trần Nguyễn Khái Hưng)</h4>
+
+            <div class="space-y-2.5">
+              <!-- Điều kiện loại trừ Khoản 4 Điều 12 -->
+              <label class="flex items-start gap-2 text-xs cursor-pointer bg-rose-50/70 p-2 rounded-lg border border-rose-200">
+                <input type="checkbox" ${rec.article12_4Violation ? 'checked' : ''}
+                  ${role === 'HT' ? '' : 'disabled'}
+                  onchange="updateTeacherMeta('${teacher.id}', 'article12_4Violation', this.checked)"
+                  class="mt-0.5 w-4 h-4 accent-rose-600">
+                <span class="text-rose-900 font-medium">
+                  Vi phạm điều kiện loại trừ bắt buộc xếp loại <strong>"Không hoàn thành nhiệm vụ"</strong> (Khoản 4 Điều 12 NĐ 233/2026/NĐ-CP)
+                </span>
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Chốt mức xếp loại chính thức:</label>
+                  <select ${role === 'HT' ? '' : 'disabled'}
+                    onchange="updateTeacherMeta('${teacher.id}', 'officialRankOverride', this.value)"
+                    class="w-full text-xs font-bold rounded-lg border border-slate-300 px-2.5 py-2 bg-white">
+                    <option value="AUTO" ${rec.officialRankOverride === 'AUTO' ? 'selected' : ''}>Tự động (${autoRanks.ht})</option>
+                    <option value="HTXSNV" ${rec.officialRankOverride === 'HTXSNV' ? 'selected' : ''}>★ Hoàn thành xuất sắc NV</option>
+                    <option value="HTTNV" ${rec.officialRankOverride === 'HTTNV' ? 'selected' : ''}>Hoàn thành tốt NV</option>
+                    <option value="HTNV" ${rec.officialRankOverride === 'HTNV' ? 'selected' : ''}>Hoàn thành NV</option>
+                    <option value="KHTNV" ${rec.officialRankOverride === 'KHTNV' ? 'selected' : ''}>✕ Không hoàn thành NV</option>
+                    <option value="KXL" ${rec.officialRankOverride === 'KXL' ? 'selected' : ''}>Không xếp loại</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Đề xuất danh hiệu thi đua / khen thưởng:</label>
+                  <input type="text" ${role === 'HT' ? '' : 'readonly'}
+                    value="${escapeHtml(rec.rewardProposal || '')}"
+                    onchange="updateTeacherMeta('${teacher.id}', 'rewardProposal', this.value)"
+                    placeholder="VD: Chiến sĩ thi đua cơ sở..."
+                    class="w-full text-xs font-semibold rounded-lg border border-slate-300 px-2.5 py-2">
+                </div>
+              </div>
+
+              <div class="pt-1 flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-700">Kết luận chính thức:</span>
+                <div>${getRankBadgeHTML(finalRank)}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KHUNG CHỮ KÝ 3 CẤP (HIỂN THỊ RÕ KHI IN & CUỐI PHIẾU) -->
+        <div class="p-6 border-t border-slate-200 bg-white">
+          <div class="grid grid-cols-3 gap-4 text-center text-xs sm:text-sm">
+            <div>
+              <div class="font-bold uppercase text-slate-800">Giáo viên tự đánh giá</div>
+              <div class="text-[11px] italic text-slate-500 mt-0.5">(Ký và ghi rõ họ tên)</div>
+              <div class="h-16 sm:h-20"></div>
+              <div class="font-bold text-slate-900">${teacher.name}</div>
+            </div>
+            <div>
+              <div class="font-bold uppercase text-slate-800">Tổ trưởng chuyên môn</div>
+              <div class="text-[11px] italic text-slate-500 mt-0.5">(Ký và ghi rõ họ tên)</div>
+              <div class="h-16 sm:h-20"></div>
+              <div class="font-bold text-slate-900">${dept.head}</div>
+            </div>
+            <div>
+              <div class="font-bold uppercase text-slate-800">Hiệu trưởng phê duyệt</div>
+              <div class="text-[11px] italic text-slate-500 mt-0.5">(Ký tên và đóng dấu)</div>
+              <div class="h-16 sm:h-20"></div>
+              <div class="font-extrabold text-slate-900">Trần Nguyễn Khái Hưng</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/**
+ * ============================================================================
+ * 10. XUẤT FILE CSV/EXCEL, IN ẤN & KHÔI PHỤC DỮ LIỆU MẪU
+ * ============================================================================
+ */
+function exportCSV() {
+  const headers = [
+    'STT', 'Mã GV', 'Họ và tên', 'Tổ chuyên môn', 'Chức vụ', 'Môn dạy',
+    'Kiêm nhiệm CN', 'ĐTB Quý I-III (70đ)', 'Nhóm 1 HT duyệt (70đ)',
+    'Nhóm 2 HT duyệt (14đ)', 'Nhóm 3 HT duyệt (16đ)',
+    'Tổng điểm GV tự chấm', 'Tổng điểm TTCM chấm', 'Tổng điểm HT duyệt',
+    'Vi phạm Đ.12.4', 'Xếp loại chính thức', 'Đề xuất khen thưởng'
+  ];
+
+  const rows = RAW_TEACHERS.map((t, idx) => {
+    const s = calculateTeacherSummary(t.id);
+    const dept = DEPARTMENTS.find(d => d.id === t.deptId);
+    return [
+      idx + 1,
+      t.id,
+      t.name,
+      dept ? dept.name : '',
+      t.roleTitle,
+      t.subject,
+      s.rec.isCN ? 'Có' : 'Không',
+      s.rec.q1_3,
+      s.group1.ht,
+      s.group2.ht,
+      s.group3.ht,
+      s.totals.gv,
+      s.totals.ttcm,
+      s.totals.ht,
+      s.rec.article12_4Violation ? 'Có' : 'Không',
+      s.finalRank,
+      s.rec.rewardProposal || ''
+    ];
+  });
+
+  const csvContent = '\uFEFF' + [headers, ...rows]
+    .map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+    .join('\n');
+
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Tong_hop_Danh_gia_GV_Vo_Thanh_Trinh_2026_2027.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Đã xuất file CSV/Excel tổng hợp 63 giáo viên toàn trường!', 'success');
+}
+
+function printSheet() {
+  if (appState.role !== 'GV' && appState.subView === 'dashboard') {
+    appState.subView = 'sheet';
+    renderAll();
+  }
+  setTimeout(() => {
+    window.print();
+  }, 150);
+}
+
+function confirmResetData() {
+  openConfirmModal(
+    'Khôi phục dữ liệu mẫu ban đầu?',
+    'Toàn bộ điểm số, minh chứng và phê duyệt bạn đã chỉnh sửa trên trình duyệt sẽ được đặt lại về dữ liệu gốc của 63 giáo viên Trường THPT Võ Thành Trinh (bao gồm phiếu mẫu của thầy Trương Văn Hùng).',
+    () => {
+      localStorage.removeItem(STORAGE_KEY);
+      appState.records = {};
+      appState.ceilingRate = 0.20;
+      RAW_TEACHERS.forEach(t => {
+        appState.records[t.id] = createInitialRecord(t);
+      });
+      saveStore();
+      renderAll();
+      showToast('Đã khôi phục toàn bộ dữ liệu mẫu ban đầu!', 'success');
+    }
+  );
+}
+
+/**
+ * ============================================================================
+ * 11. TIỆN ÍCH UI: TOAST MESSAGE & CONFIRM MODAL
+ * ============================================================================
+ */
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  const bgMap = {
+    'info': 'bg-slate-900 text-white border-slate-700',
+    'success': 'bg-emerald-700 text-white border-emerald-500',
+    'error': 'bg-rose-700 text-white border-rose-500'
+  };
+  toast.className = `${bgMap[type] || bgMap.info} border px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 flex items-center gap-2.5`;
+  toast.innerHTML = `<span>${type === 'error' ? '⚠️' : (type === 'success' ? '✅' : 'ℹ️')}</span><span>${message}</span>`;
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(8px)';
+    setTimeout(() => toast.remove(), 300);
+  }, 3800);
+}
+
+function openConfirmModal(title, message, onConfirm) {
+  const modal = document.getElementById('confirm-modal');
+  document.getElementById('confirm-title').textContent = title;
+  document.getElementById('confirm-message').textContent = message;
+  modal.classList.remove('hidden');
+
+  const okBtn = document.getElementById('confirm-ok-btn');
+  const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+  const cleanup = () => {
+    modal.classList.add('hidden');
+    okBtn.onclick = null;
+    cancelBtn.onclick = null;
+  };
+
+  cancelBtn.onclick = cleanup;
+  okBtn.onclick = () => {
+    cleanup();
+    onConfirm();
+  };
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+
+/**
+ * ============================================================================
+ * 5B. ĐỒNG BỘ NHIỀU NGƯỜI CÙNG CHỈNH SỬA (BROADCAST + CLOUD ENDPOINT + JSON)
+ * ============================================================================
+ */
+let collabConfig = {
+  roomCode: 'VTT_EVAL_2026_2027',
+  endpointUrl: ''
+};
+const COLLAB_CFG_KEY = 'VTT_COLLAB_CFG_26_27';
+let syncChannel = null;
+let isApplyingRemoteSync = false;
+
+function initCollabSync() {
+  try {
+    const raw = localStorage.getItem(COLLAB_CFG_KEY);
+    if (raw) {
+      collabConfig = { ...collabConfig, ...JSON.parse(raw) };
+    }
+  } catch (e) {}
+
+  if ('BroadcastChannel' in window) {
+    try {
+      syncChannel = new BroadcastChannel('vtt_eval_room_' + (collabConfig.roomCode || 'default'));
+      syncChannel.onmessage = (ev) => {
+        if (!ev.data || ev.data.senderId === CLIENT_INSTANCE_ID) return;
+        if (ev.data.type === 'PATCH_RECORD' && ev.data.teacherId && ev.data.record) {
+          applyRoleScopedRecordMerge(ev.data.teacherId, ev.data.record, ev.data.sourceRole || 'GV', false);
+          showToast(`🔄 Đã cập nhật trực tiếp phiếu ${ev.data.teacherId} từ phiên làm việc khác.`, 'info');
+        } else if (ev.data.type === 'FULL_STATE' && ev.data.records) {
+          mergeRecordsMap(ev.data.records, ev.data.sourceRole || 'HT', false);
+          showToast('🔄 Đã đồng bộ dữ liệu mới từ phiên làm việc khác.', 'info');
+        }
+      };
+    } catch (e) {}
+  }
+}
+
+const CLIENT_INSTANCE_ID = 'client_' + Math.random().toString(36).slice(2, 10);
+
+function broadcastRecordUpdate(teacherId) {
+  if (!syncChannel || isApplyingRemoteSync) return;
+  const rec = appState.records[teacherId];
+  if (!rec) return;
+  try {
+    syncChannel.postMessage({
+      type: 'PATCH_RECORD',
+      senderId: CLIENT_INSTANCE_ID,
+      roomCode: collabConfig.roomCode,
+      sourceRole: appState.role,
+      teacherId,
+      record: rec
+    });
+  } catch (e) {}
+}
+
+function applyRoleScopedRecordMerge(teacherId, incomingRec, sourceRole, shouldRender = true) {
+  const cur = appState.records[teacherId];
+  if (!cur || !incomingRec) return;
+  isApplyingRemoteSync = true;
+
+  if (sourceRole === 'GV') {
+    ALL_CRITERIA_ITEMS.forEach(item => {
+      if (!isItemApplicable(item, cur.isCN)) return;
+      const incSc = incomingRec.scores?.[item.id];
+      if (!incSc) return;
+      if (!cur.scores[item.id]) cur.scores[item.id] = { gv: 0, ttcm: 0, ht: 0, evidence: '', note: '' };
+      cur.scores[item.id].gv = parseFloat(incSc.gv) || 0;
+      if (incSc.evidence !== undefined) cur.scores[item.id].evidence = incSc.evidence;
+      if (incSc.note !== undefined) cur.scores[item.id].note = incSc.note;
+    });
+  } else if (sourceRole === 'TTCM') {
+    if (incomingRec.ttcmGeneralNote !== undefined) cur.ttcmGeneralNote = incomingRec.ttcmGeneralNote;
+    ALL_CRITERIA_ITEMS.forEach(item => {
+      if (!isItemApplicable(item, cur.isCN)) return;
+      const incSc = incomingRec.scores?.[item.id];
+      if (!incSc) return;
+      if (!cur.scores[item.id]) cur.scores[item.id] = { gv: 0, ttcm: 0, ht: 0, evidence: '', note: '' };
+      cur.scores[item.id].ttcm = parseFloat(incSc.ttcm) || 0;
+      if (incSc.note) cur.scores[item.id].note = incSc.note;
+    });
+  } else if (sourceRole === 'HT') {
+    if (incomingRec.article12_4Violation !== undefined) cur.article12_4Violation = Boolean(incomingRec.article12_4Violation);
+    if (incomingRec.officialRankOverride !== undefined) cur.officialRankOverride = incomingRec.officialRankOverride;
+    if (incomingRec.rewardProposal !== undefined) cur.rewardProposal = incomingRec.rewardProposal;
+    ALL_CRITERIA_ITEMS.forEach(item => {
+      if (!isItemApplicable(item, cur.isCN)) return;
+      const incSc = incomingRec.scores?.[item.id];
+      if (!incSc) return;
+      if (!cur.scores[item.id]) cur.scores[item.id] = { gv: 0, ttcm: 0, ht: 0, evidence: '', note: '' };
+      cur.scores[item.id].ht = parseFloat(incSc.ht) || 0;
+    });
+  }
+
+  saveStore();
+  isApplyingRemoteSync = false;
+  if (shouldRender) renderAll();
+}
+
+function mergeRecordsMap(recordsMap, sourceRole = 'GV', shouldRender = true) {
+  Object.keys(recordsMap || {}).forEach(tid => {
+    if (appState.records[tid]) {
+      applyRoleScopedRecordMerge(tid, recordsMap[tid], sourceRole, false);
+    }
+  });
+  saveStore();
+  if (shouldRender) renderAll();
+}
+
+function openCollabModal() {
+  document.getElementById('collab-room-code').value = collabConfig.roomCode || 'VTT_EVAL_2026_2027';
+  document.getElementById('collab-endpoint-url').value = collabConfig.endpointUrl || '';
+  const lbl = document.getElementById('collab-status-label');
+  if (collabConfig.endpointUrl) {
+    lbl.textContent = '● Đã cấu hình Endpoint Cloud + BroadcastChannel';
+    lbl.className = 'font-bold text-indigo-700';
+  } else {
+    lbl.textContent = '● Chế độ cục bộ + Đồng bộ đa tab (BroadcastChannel)';
+    lbl.className = 'font-bold text-emerald-700';
+  }
+  document.getElementById('collab-modal').classList.remove('hidden');
+}
+
+function closeCollabModal() {
+  document.getElementById('collab-modal').classList.add('hidden');
+}
+
+function saveCollabSettings() {
+  collabConfig.roomCode = (document.getElementById('collab-room-code').value || 'VTT_EVAL_2026_2027').trim();
+  collabConfig.endpointUrl = (document.getElementById('collab-endpoint-url').value || '').trim().replace(/\/+$/, '');
+  localStorage.setItem(COLLAB_CFG_KEY, JSON.stringify(collabConfig));
+  initCollabSync();
+  closeCollabModal();
+  showToast(`Đã lưu cấu hình phòng đồng bộ "${collabConfig.roomCode}".`, 'success');
+}
+
+function getRoomEndpoint() {
+  if (!collabConfig.endpointUrl) return '';
+  const room = encodeURIComponent(collabConfig.roomCode || 'default');
+  if (collabConfig.endpointUrl.endsWith('.json')) {
+    return collabConfig.endpointUrl;
+  }
+  return `${collabConfig.endpointUrl}/${room}.json`;
+}
+
+async function pullFromCloud() {
+  const url = getRoomEndpoint();
+  if (!url) {
+    showToast('Chưa nhập Endpoint Cloud URL. Đang dùng đồng bộ đa tab & xuất/nhập JSON.', 'info');
+    return;
+  }
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (data && data.records) {
+      mergeRecordsMap(data.records, data.sourceRole || 'HT', true);
+      closeCollabModal();
+      showToast('✅ Đã kéo và hợp nhất dữ liệu mới nhất từ Cloud!', 'success');
+    } else {
+      showToast('Phòng Cloud hiện chưa có dữ liệu đánh giá.', 'info');
+    }
+  } catch (err) {
+    showToast('Không thể tải dữ liệu từ Cloud: ' + err.message, 'error');
+  }
+}
+
+async function pushToCloud() {
+  const url = getRoomEndpoint();
+  if (!url) {
+    showToast('Chưa nhập Endpoint Cloud URL. Bạn có thể dùng "Xuất JSON" để gửi cho người khác.', 'info');
+    return;
+  }
+  try {
+    const payload = {
+      roomCode: collabConfig.roomCode,
+      sourceRole: appState.role,
+      updatedAt: new Date().toISOString(),
+      records: appState.records
+    };
+    const res = await fetch(url, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    closeCollabModal();
+    showToast('✅ Đã đẩy dữ liệu cập nhật lên phòng Cloud chung!', 'success');
+  } catch (err) {
+    showToast('Không thể đẩy dữ liệu lên Cloud: ' + err.message, 'error');
+  }
+}
+
+function exportSharedJSON() {
+  const payload = {
+    app: 'VTT_EVAL_MULTIUSER_2026_2027',
+    sourceRole: appState.role,
+    roomCode: collabConfig.roomCode,
+    exportedAt: new Date().toISOString(),
+    records: appState.records
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `DanhGia_GV_VTT_${appState.role}_26-27.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Đã xuất tệp JSON chia sẻ để nhiều người cùng hợp nhất!', 'success');
+}
+
+function handleSharedJsonImport(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (!parsed || !parsed.records) {
+        showToast('Tệp JSON không đúng cấu trúc dữ liệu đánh giá!', 'error');
+        return;
+      }
+      mergeRecordsMap(parsed.records, parsed.sourceRole || 'GV', true);
+      showToast(`✅ Đã hợp nhất dữ liệu từ tệp "${file.name}"!`, 'success');
+    } catch (err) {
+      showToast('Lỗi đọc tệp JSON: ' + err.message, 'error');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// Khởi chạy ứng dụng khi tải trang
+window.onload = function () {
+  initStore();
+  initCollabSync();
+  renderAll();
+};
+</script>
+</body>
+</html>
